@@ -1,19 +1,19 @@
 # FulFilms  — daily report
-Updated: 2026-12-02 11:59 UTC. Data API counters are near-real-time; retention and engaged views are only in YouTube Studio → Analytics.
+Updated: 2026-12-02 16:19 UTC. Data API counters are near-real-time; retention and engaged views are only in YouTube Studio → Analytics.
 
-**Subscribers:** 17  ·  **Channel views:** 647  ·  **Videos:** 14
+**Subscribers:** 18  ·  **Channel views:** 647  ·  **Videos:** 14
 
 | Part | Status | Publish (UTC) | Views | Likes | Comments | Link |
 |---|---|---|---|---|---|---|
-| ep01 | public | 2026-11-22 09:44 | 42 | 3 | 0 | https://youtu.be/7wU8s2y2v8Y |
-| ep02 | public | 2026-11-23 18:00 | 273 | 3 | 0 | https://youtu.be/xnQj9BYZLUs |
-| ep03 | public | 2026-11-24 22:00 | 23 | 1 | 0 | https://youtu.be/I165W9RALoE |
+| ep01 | public | 2026-11-22 09:44 | 46 | 3 | 0 | https://youtu.be/7wU8s2y2v8Y |
+| ep02 | public | 2026-11-23 18:00 | 301 | 3 | 0 | https://youtu.be/xnQj9BYZLUs |
+| ep03 | public | 2026-11-24 22:00 | 24 | 1 | 0 | https://youtu.be/I165W9RALoE |
 | ep04 | public | 2026-11-25 18:00 | 27 | 1 | 0 | https://youtu.be/dAmHEVzQtKw |
 | ep05 | public | 2026-11-26 22:00 | 22 | 2 | 0 | https://youtu.be/JULLCoCVhOI |
-| ep06 | public | 2026-11-27 18:00 | 35 | 1 | 0 | https://youtu.be/3Kmxqm-ta2g |
-| ep07 | public | 2026-11-28 22:00 | 64 | 1 | 0 | https://youtu.be/foQglkSCimU |
-| ep08 | public | 2026-11-29 18:00 | 116 | 1 | 0 | https://youtu.be/EomJveVqVJo |
-| ep09 | public | 2026-11-30 22:00 | 23 | 0 | 0 | https://youtu.be/SHMyPrMn5-4 |
+| ep06 | public | 2026-11-27 18:00 | 37 | 1 | 0 | https://youtu.be/3Kmxqm-ta2g |
+| ep07 | public | 2026-11-28 22:00 | 65 | 2 | 0 | https://youtu.be/foQglkSCimU |
+| ep08 | public | 2026-11-29 18:00 | 123 | 1 | 0 | https://youtu.be/EomJveVqVJo |
+| ep09 | public | 2026-11-30 22:00 | 32 | 0 | 0 | https://youtu.be/SHMyPrMn5-4 |
 | ep10 | public | 2026-12-01 18:00 | 19 | 0 | 0 | https://youtu.be/1IxULwyjX-s |
 | ep11 | scheduled | 2026-12-02 22:00 | 0 | 0 | 0 | https://youtu.be/kgdxPqpT6nI |
 | ep12 | scheduled | 2026-12-03 18:00 | 0 | 0 | 0 | https://youtu.be/UCPrsAsFZe0 |
@@ -26,5 +26,5 @@ Updated: 2026-12-02 11:59 UTC. Data API counters are near-real-time; retention a
 | ep19 | not uploaded | 2026-12-10 22:00 | – | – | – |  |
 | movie | not uploaded | 2026-12-11 18:00 | – | – | – |  |
 
-**Top 3 by views:** ep02 (273), ep08 (116), ep07 (64)
+**Top 3 by views:** ep02 (301), ep08 (123), ep07 (65)
 _Compare parts of the same age only; early parts have had more time._
