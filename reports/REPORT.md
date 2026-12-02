@@ -1,20 +1,20 @@
 # FulFilms  — daily report
-Updated: 2026-12-02 03:01 UTC. Data API counters are near-real-time; retention and engaged views are only in YouTube Studio → Analytics.
+Updated: 2026-12-02 11:59 UTC. Data API counters are near-real-time; retention and engaged views are only in YouTube Studio → Analytics.
 
-**Subscribers:** 17  ·  **Channel views:** 560  ·  **Videos:** 14
+**Subscribers:** 17  ·  **Channel views:** 647  ·  **Videos:** 14
 
 | Part | Status | Publish (UTC) | Views | Likes | Comments | Link |
 |---|---|---|---|---|---|---|
-| ep01 | public | 2026-11-22 09:44 | 38 | 3 | 0 | https://youtu.be/7wU8s2y2v8Y |
-| ep02 | public | 2026-11-23 18:00 | 233 | 3 | 0 | https://youtu.be/xnQj9BYZLUs |
-| ep03 | public | 2026-11-24 22:00 | 20 | 1 | 0 | https://youtu.be/I165W9RALoE |
-| ep04 | public | 2026-11-25 18:00 | 25 | 1 | 0 | https://youtu.be/dAmHEVzQtKw |
-| ep05 | public | 2026-11-26 22:00 | 20 | 2 | 0 | https://youtu.be/JULLCoCVhOI |
-| ep06 | public | 2026-11-27 18:00 | 30 | 1 | 0 | https://youtu.be/3Kmxqm-ta2g |
-| ep07 | public | 2026-11-28 22:00 | 59 | 1 | 0 | https://youtu.be/foQglkSCimU |
-| ep08 | public | 2026-11-29 18:00 | 102 | 1 | 0 | https://youtu.be/EomJveVqVJo |
-| ep09 | public | 2026-11-30 22:00 | 10 | 0 | 0 | https://youtu.be/SHMyPrMn5-4 |
-| ep10 | public | 2026-12-01 18:00 | 4 | 0 | 0 | https://youtu.be/1IxULwyjX-s |
+| ep01 | public | 2026-11-22 09:44 | 42 | 3 | 0 | https://youtu.be/7wU8s2y2v8Y |
+| ep02 | public | 2026-11-23 18:00 | 273 | 3 | 0 | https://youtu.be/xnQj9BYZLUs |
+| ep03 | public | 2026-11-24 22:00 | 23 | 1 | 0 | https://youtu.be/I165W9RALoE |
+| ep04 | public | 2026-11-25 18:00 | 27 | 1 | 0 | https://youtu.be/dAmHEVzQtKw |
+| ep05 | public | 2026-11-26 22:00 | 22 | 2 | 0 | https://youtu.be/JULLCoCVhOI |
+| ep06 | public | 2026-11-27 18:00 | 35 | 1 | 0 | https://youtu.be/3Kmxqm-ta2g |
+| ep07 | public | 2026-11-28 22:00 | 64 | 1 | 0 | https://youtu.be/foQglkSCimU |
+| ep08 | public | 2026-11-29 18:00 | 116 | 1 | 0 | https://youtu.be/EomJveVqVJo |
+| ep09 | public | 2026-11-30 22:00 | 23 | 0 | 0 | https://youtu.be/SHMyPrMn5-4 |
+| ep10 | public | 2026-12-01 18:00 | 19 | 0 | 0 | https://youtu.be/1IxULwyjX-s |
 | ep11 | scheduled | 2026-12-02 22:00 | 0 | 0 | 0 | https://youtu.be/kgdxPqpT6nI |
 | ep12 | scheduled | 2026-12-03 18:00 | 0 | 0 | 0 | https://youtu.be/UCPrsAsFZe0 |
 | ep13 | scheduled | 2026-12-04 22:00 | 0 | 0 | 0 | https://youtu.be/QsycuolX-w8 |
@@ -26,5 +26,5 @@ Updated: 2026-12-02 03:01 UTC. Data API counters are near-real-time; retention a
 | ep19 | not uploaded | 2026-12-10 22:00 | – | – | – |  |
 | movie | not uploaded | 2026-12-11 18:00 | – | – | – |  |
 
-**Top 3 by views:** ep02 (233), ep08 (102), ep07 (59)
+**Top 3 by views:** ep02 (273), ep08 (116), ep07 (64)
 _Compare parts of the same age only; early parts have had more time._
