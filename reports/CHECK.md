@@ -1,4 +1,4 @@
-# Video check — 2026-12-03 16:06 UTC
+# Video check — 2026-12-03 20:37 UTC
 
 | Part | Verdict | Privacy | Upload | Processing | Publish at | Blocked in | Link |
 |---|---|---|---|---|---|---|---|
@@ -13,7 +13,7 @@
 | ep09 | **OK** | public | processed | succeeded | – | – | https://youtu.be/SHMyPrMn5-4 |
 | ep10 | **OK** | public | processed | succeeded | – | – | https://youtu.be/1IxULwyjX-s |
 | ep11 | **OK** | public | processed | succeeded | – | – | https://youtu.be/kgdxPqpT6nI |
-| ep12 | **OK** | private | processed | succeeded | 2026-12-03T18:00:00Z | – | https://youtu.be/UCPrsAsFZe0 |
+| ep12 | **OK** | public | processed | succeeded | – | – | https://youtu.be/UCPrsAsFZe0 |
 | ep13 | **OK** | private | processed | succeeded | 2026-12-04T22:00:00Z | – | https://youtu.be/QsycuolX-w8 |
 | ep14 | **OK** | private | processed | succeeded | 2026-12-05T18:00:00Z | – | https://youtu.be/tYyWemzfeM4 |
 
