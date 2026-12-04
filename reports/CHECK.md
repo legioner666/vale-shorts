@@ -1,4 +1,4 @@
-# Video check — 2026-12-04 15:03 UTC
+# Video check — 2026-12-04 21:41 UTC
 
 | Part | Verdict | Privacy | Upload | Processing | Publish at | Blocked in | Link |
 |---|---|---|---|---|---|---|---|
@@ -16,6 +16,7 @@
 | ep12 | **OK** | public | processed | succeeded | – | – | https://youtu.be/UCPrsAsFZe0 |
 | ep13 | **OK** | private | processed | succeeded | 2026-12-04T22:00:00Z | – | https://youtu.be/QsycuolX-w8 |
 | ep14 | **OK** | private | processed | succeeded | 2026-12-05T18:00:00Z | – | https://youtu.be/tYyWemzfeM4 |
-| ep15 | **OK** | private | uploaded | processing | 2026-12-06T22:00:00Z | – | https://youtu.be/aLUcLuSzq-8 |
+| ep15 | **OK** | private | processed | succeeded | 2026-12-06T22:00:00Z | – | https://youtu.be/aLUcLuSzq-8 |
+| ep16 | **OK** | private | uploaded | processing | 2026-12-07T18:00:00Z | – | https://youtu.be/XXr4wPMlqvk |
 
 BLOCKED = Content ID or rejection blocks the video everywhere. The queue unschedules such videos automatically.
