@@ -3,69 +3,79 @@
     "videoId": "7wU8s2y2v8Y",
     "state": "published",
     "found_by_reconcile": true,
-    "note": "made public manually in YouTube Studio on 2026-11-22; robot must not reschedule it"
+    "note": "made public manually in YouTube Studio on 2026-11-22; robot must not reschedule it",
+    "thumbnail_set": "2026-12-05T21:30:51.045644+00:00"
   },
   "ep02": {
     "videoId": "xnQj9BYZLUs",
     "state": "published",
     "uploaded": "2026-11-22T12:39:52.202678+00:00",
-    "note": "published manually in Studio on 2026-11-23 after the slot was missed"
+    "note": "published manually in Studio on 2026-11-23 after the slot was missed",
+    "thumbnail_set": "2026-12-05T21:30:54.741569+00:00"
   },
   "ep03": {
     "videoId": "I165W9RALoE",
     "state": "published",
     "publishAt": "2026-11-24T22:00:00Z",
     "youtube_publishAt": "2026-11-24T22:00:00Z",
-    "uploaded": "2026-11-23T18:28:00.629252+00:00"
+    "uploaded": "2026-11-23T18:28:00.629252+00:00",
+    "thumbnail_set": "2026-12-05T21:30:57.579814+00:00"
   },
   "ep04": {
     "videoId": "dAmHEVzQtKw",
     "state": "published",
     "publishAt": "2026-11-25T18:00:00Z",
     "youtube_publishAt": "2026-11-25T18:00:00Z",
-    "uploaded": "2026-11-23T18:28:04.007101+00:00"
+    "uploaded": "2026-11-23T18:28:04.007101+00:00",
+    "thumbnail_set": "2026-12-05T21:31:00.355571+00:00"
   },
   "ep05": {
     "videoId": "JULLCoCVhOI",
     "state": "published",
     "publishAt": "2026-11-26T22:00:00Z",
     "youtube_publishAt": "2026-11-26T22:00:00Z",
-    "uploaded": "2026-11-24T17:57:59.264977+00:00"
+    "uploaded": "2026-11-24T17:57:59.264977+00:00",
+    "thumbnail_set": "2026-12-05T21:31:03.269268+00:00"
   },
   "ep06": {
     "videoId": "3Kmxqm-ta2g",
     "state": "published",
     "publishAt": "2026-11-27T18:00:00Z",
     "youtube_publishAt": "2026-11-27T18:00:00Z",
-    "uploaded": "2026-11-25T03:38:26.132546+00:00"
+    "uploaded": "2026-11-25T03:38:26.132546+00:00",
+    "thumbnail_set": "2026-12-05T21:31:05.761744+00:00"
   },
   "ep07": {
     "videoId": "foQglkSCimU",
     "state": "published",
     "publishAt": "2026-11-28T22:00:00Z",
     "youtube_publishAt": "2026-11-28T22:00:00Z",
-    "uploaded": "2026-11-25T22:45:40.258457+00:00"
+    "uploaded": "2026-11-25T22:45:40.258457+00:00",
+    "thumbnail_set": "2026-12-05T21:31:08.073343+00:00"
   },
   "ep08": {
     "videoId": "EomJveVqVJo",
     "state": "published",
     "publishAt": "2026-11-29T18:00:00Z",
     "youtube_publishAt": "2026-11-29T18:00:00Z",
-    "uploaded": "2026-11-26T22:36:16.750154+00:00"
+    "uploaded": "2026-11-26T22:36:16.750154+00:00",
+    "thumbnail_set": "2026-12-05T21:31:10.627719+00:00"
   },
   "ep09": {
     "videoId": "SHMyPrMn5-4",
     "state": "published",
     "publishAt": "2026-11-30T22:00:00Z",
     "youtube_publishAt": "2026-11-30T22:00:00Z",
-    "uploaded": "2026-11-27T22:20:46.281641+00:00"
+    "uploaded": "2026-11-27T22:20:46.281641+00:00",
+    "thumbnail_set": "2026-12-05T21:31:13.689266+00:00"
   },
   "ep10": {
     "videoId": "1IxULwyjX-s",
     "state": "published",
     "publishAt": "2026-12-01T18:00:00Z",
     "youtube_publishAt": "2026-12-01T18:00:00Z",
-    "uploaded": "2026-11-28T21:22:15.680659+00:00"
+    "uploaded": "2026-11-28T21:22:15.680659+00:00",
+    "thumbnail_set": "2026-12-05T21:31:16.304094+00:00"
   },
   "ep11": {
     "videoId": "kgdxPqpT6nI",
@@ -90,7 +100,7 @@
   },
   "ep14": {
     "videoId": "tYyWemzfeM4",
-    "state": "scheduled",
+    "state": "published",
     "publishAt": "2026-12-05T18:00:00Z",
     "youtube_publishAt": "2026-12-05T18:00:00Z",
     "uploaded": "2026-12-03T07:50:43.966165+00:00"
