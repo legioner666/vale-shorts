@@ -118,5 +118,12 @@
     "publishAt": "2026-12-07T18:00:00Z",
     "youtube_publishAt": "2026-12-07T18:00:00Z",
     "uploaded": "2026-12-04T21:41:49.547606+00:00"
+  },
+  "ep17": {
+    "videoId": "fU1MtMTllUI",
+    "state": "scheduled",
+    "publishAt": "2026-12-08T22:00:00Z",
+    "youtube_publishAt": "2026-12-08T22:00:00Z",
+    "uploaded": "2026-12-06T01:50:04.585331+00:00"
   }
 }
