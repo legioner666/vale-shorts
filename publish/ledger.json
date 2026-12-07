@@ -111,7 +111,7 @@
   },
   "ep15": {
     "videoId": "aLUcLuSzq-8",
-    "state": "scheduled",
+    "state": "published",
     "publishAt": "2026-12-06T22:00:00Z",
     "youtube_publishAt": "2026-12-06T22:00:00Z",
     "uploaded": "2026-12-04T15:03:09.454551+00:00",
@@ -138,6 +138,7 @@
     "state": "scheduled",
     "publishAt": "2026-12-09T18:00:00Z",
     "youtube_publishAt": "2026-12-09T18:00:00Z",
-    "uploaded": "2026-12-06T21:30:07.818553+00:00"
+    "uploaded": "2026-12-06T21:30:07.818553+00:00",
+    "thumbnail_set": "2026-12-07T01:57:58.159074+00:00"
   }
 }
