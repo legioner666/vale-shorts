@@ -140,5 +140,12 @@
     "youtube_publishAt": "2026-12-09T18:00:00Z",
     "uploaded": "2026-12-06T21:30:07.818553+00:00",
     "thumbnail_set": "2026-12-07T01:57:58.159074+00:00"
+  },
+  "ep19": {
+    "videoId": "muWaX50G-wY",
+    "state": "scheduled",
+    "publishAt": "2026-12-10T22:00:00Z",
+    "youtube_publishAt": "2026-12-10T22:00:00Z",
+    "uploaded": "2026-12-08T03:11:14.325628+00:00"
   }
 }
