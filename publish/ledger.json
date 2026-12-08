@@ -148,5 +148,12 @@
     "youtube_publishAt": "2026-12-10T22:00:00Z",
     "uploaded": "2026-12-08T03:11:14.325628+00:00",
     "thumbnail_set": "2026-12-08T06:48:30.182071+00:00"
+  },
+  "movie": {
+    "videoId": "NJsW5vLLb-k",
+    "state": "scheduled",
+    "publishAt": "2026-12-11T18:00:00Z",
+    "youtube_publishAt": "2026-12-11T18:00:00Z",
+    "uploaded": "2026-12-08T18:46:35.137067+00:00"
   }
 }
