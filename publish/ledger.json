@@ -127,7 +127,7 @@
   },
   "ep17": {
     "videoId": "fU1MtMTllUI",
-    "state": "scheduled",
+    "state": "published",
     "publishAt": "2026-12-08T22:00:00Z",
     "youtube_publishAt": "2026-12-08T22:00:00Z",
     "uploaded": "2026-12-06T01:50:04.585331+00:00",
@@ -154,6 +154,7 @@
     "state": "scheduled",
     "publishAt": "2026-12-11T18:00:00Z",
     "youtube_publishAt": "2026-12-11T18:00:00Z",
-    "uploaded": "2026-12-08T18:46:35.137067+00:00"
+    "uploaded": "2026-12-08T18:46:35.137067+00:00",
+    "thumbnail_set": "2026-12-09T00:19:47.681175+00:00"
   }
 }
