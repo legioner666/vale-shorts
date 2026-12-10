@@ -1,4 +1,4 @@
-# Video check — 2026-12-09 21:22 UTC
+# Video check — 2026-12-10 04:36 UTC
 
 | Part | Verdict | Privacy | Upload | Processing | Publish at | Blocked in | Link |
 |---|---|---|---|---|---|---|---|
@@ -11,11 +11,11 @@
 | ep07 | **OK** | public | processed | succeeded | – | – | https://youtu.be/foQglkSCimU |
 | ep08 | **OK** | public | processed | succeeded | – | – | https://youtu.be/EomJveVqVJo |
 | ep09 | **OK** | public | processed | succeeded | – | – | https://youtu.be/SHMyPrMn5-4 |
-| ep10 | **OK** | public | processed | succeeded | – | – | https://youtu.be/1IxULwyjX-s |
+| ep10 | **BLOCKED** | public | processed | succeeded | – | all countries | https://youtu.be/1IxULwyjX-s |
 | ep11 | **OK** | public | processed | succeeded | – | – | https://youtu.be/kgdxPqpT6nI |
 | ep12 | **OK** | public | processed | succeeded | – | – | https://youtu.be/UCPrsAsFZe0 |
 | ep13 | **OK** | public | processed | succeeded | – | – | https://youtu.be/QsycuolX-w8 |
-| ep14 | **OK** | public | processed | succeeded | – | – | https://youtu.be/tYyWemzfeM4 |
+| ep14 | **BLOCKED** | public | processed | succeeded | – | all countries | https://youtu.be/tYyWemzfeM4 |
 | ep15 | **OK** | public | processed | succeeded | – | – | https://youtu.be/aLUcLuSzq-8 |
 | ep16 | **OK** | public | processed | succeeded | – | – | https://youtu.be/XXr4wPMlqvk |
 | ep17 | **OK** | public | processed | succeeded | – | – | https://youtu.be/fU1MtMTllUI |
