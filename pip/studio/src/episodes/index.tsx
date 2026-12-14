@@ -12,6 +12,7 @@ import {COVER006, EP006, Ep006NightLight} from './Ep006NightLight';
 import {COVER007, EP007, Ep007Cake} from './Ep007Cake';
 import {COVER008, EP008, Ep008Rainbow} from './Ep008Rainbow';
 import {COVER009, EP009, Ep009Shadow} from './Ep009Shadow';
+import {COVER010, EP010, Ep010Tree} from './Ep010Tree';
 
 type Ep = {id: string; key: string; duration: number; Comp: React.FC; cover: {frame: number; title: string; sub: string}};
 export const EPISODES: Ep[] = [
@@ -24,6 +25,7 @@ export const EPISODES: Ep[] = [
   {...EP007, Comp: Ep007Cake, cover: COVER007},
   {...EP008, Comp: Ep008Rainbow, cover: COVER008},
   {...EP009, Comp: Ep009Shadow, cover: COVER009},
+  {...EP010, Comp: Ep010Tree, cover: COVER010},
 ];
 
 // Обкладинка — окрема композиція тієї ж довжини; кадр задається при рендері (--frame).

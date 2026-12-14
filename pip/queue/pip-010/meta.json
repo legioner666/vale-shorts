@@ -1,0 +1,53 @@
+{
+  "schema": "pip-queue/1",
+  "key": "pip-010",
+  "status": "ready",
+  "series": "Pip & Cloud",
+  "episode": 10,
+  "title": "Everything Got Stuck in the Tree! 🌳 | Pip & Cloud",
+  "description": "First the ball. Then the shoe. Then the hat… Pip needs a really big friend for this one.\n\nA tiny paper cut-out story with no words — just feelings. Spot the apple from Pip's very first story!\n\n#shorts #animation #funny",
+  "tags": [
+    "pip and cloud",
+    "stuck in tree",
+    "funny animation",
+    "paper animation",
+    "cute animation",
+    "friendship",
+    "wholesome",
+    "short story"
+  ],
+  "language": "en",
+  "categoryId": "1",
+  "madeForKids": true,
+  "containsSyntheticMedia": false,
+  "publishAfter": null,
+  "files": {
+    "video": {
+      "name": "video.mp4",
+      "sha256": "16ef3aaaabdba406f50b08192c909063123a17508e44cfa65c6510c11aebc11a",
+      "duration_s": 25,
+      "width": 1080,
+      "height": 1920
+    },
+    "cover": {
+      "name": "cover.jpg",
+      "sha256": "eb693fbfa5bdff8fe740746ed5ce7499b310f941f52acaf9d1fbf167650ed993",
+      "bytes": 173426
+    }
+  },
+  "checks": [
+    "✓ кодек H.264: h264",
+    "✓ піксельний формат yuv420p: yuv420p",
+    "✓ обмежений діапазон (tv): tv",
+    "✓ розмір 1080×1920: 1080×1920",
+    "✓ 30 fps: 30/1",
+    "✓ є звук AAC: aac",
+    "✓ тривалість: 25.00 с",
+    "✓ декодується без помилок",
+    "✓ усі 750 кадрів цілі (без плиток)",
+    "✓ faststart"
+  ],
+  "producedBy": "claude",
+  "producedAt": "2026-12-14T20:16:26.518Z",
+  "source": "pip/studio (Remotion)"
+}
