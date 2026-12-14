@@ -1,5 +1,5 @@
 {
-  "approved": false,
+  "approved": true,
   "paused": true,
   "madeForKids": true,
   "channelName": "Pip & Cloud",
@@ -28,5 +28,6 @@
   "_slots_note": "UTC. Weekday 22:00 = US East 5 PM / US West 2 PM / UK 10 PM (after school). Weekend 14:00 = US East 9 AM / UK 2 PM (weekend morning). One Short per day.",
   "upload_ahead_days": 2,
   "max_uploads_per_run": 2,
-  "min_lead_minutes": 90
+  "min_lead_minutes": 90,
+  "_approved_note": "14.12.2026: owner approved publishing pip-002 and pip-003 now; scheduled queue stays paused until owner says go"
 }
