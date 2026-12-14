@@ -63,26 +63,84 @@ def validate(folder, settings):
         return "BLOCKED: owner launch approval/pause"
     return "READY (read-only preflight)"
 
+def _safe_http_error(exc):
+    """HttpError -> короткий опис без токенів: статус і причина з тіла відповіді."""
+    status = getattr(getattr(exc, "resp", None), "status", "?")
+    reason = "unknown"
+    try:
+        body = json.loads(exc.content.decode("utf-8"))
+        errs = body.get("error", {}).get("errors") or [{}]
+        reason = errs[0].get("reason") or body.get("error", {}).get("status") or reason
+    except Exception:
+        pass
+    return f"HTTP {status} ({reason})"
+
+
 def verify_channel():
+    """Read-only: перевіряє, що OAuth-токен належить саме каналу PIP_YT_CHANNEL_ID.
+    Друкує лише публічні дані (ID і назви каналів), ніколи не друкує токени чи секрети."""
     missing = [k for k in (*SECRETS, "PIP_YT_CHANNEL_ID") if not os.getenv(k)]
     if missing:
         raise ValueError("Missing GitHub configuration: " + ", ".join(missing))
     expected = os.environ["PIP_YT_CHANNEL_ID"].strip()
+    print(f"Expected channel ID (vars.PIP_YT_CHANNEL_ID): {expected!r} (length {len(expected)})")
     if not re.fullmatch(r"UC[A-Za-z0-9_-]{22}", expected):
-        raise ValueError("Invalid expected channel ID")
+        raise ValueError("Invalid expected channel ID format (must be UC + 22 chars)")
     from google.oauth2.credentials import Credentials
     from google.auth.transport.requests import Request
     from googleapiclient.discovery import build
+    from googleapiclient.errors import HttpError
     creds = Credentials(None, refresh_token=os.environ[SECRETS[2]],
                         client_id=os.environ[SECRETS[0]],
                         client_secret=os.environ[SECRETS[1]],
                         token_uri="https://oauth2.googleapis.com/token", scopes=SCOPES)
     creds.refresh(Request())
+    granted = getattr(creds, "granted_scopes", None)
+    print("OAuth refresh: OK")
+    if granted:
+        print("Granted scopes:", " ".join(sorted(granted)))
     yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
-    channels = yt.channels().list(part="id,snippet", mine=True).execute().get("items", [])
-    if len(channels) != 1 or channels[0]["id"] != expected:
-        raise ValueError("WRONG CHANNEL: token does not uniquely match PIP_YT_CHANNEL_ID")
-    print("Authorized channel:", channels[0]["snippet"]["title"], expected)
+
+    # 1) Які канали належать власнику токена
+    try:
+        mine = yt.channels().list(part="id,snippet", mine=True, maxResults=50).execute()
+    except HttpError as exc:
+        raise ValueError("channels.list(mine=true) failed: " + _safe_http_error(exc))
+    items = mine.get("items", [])
+    print(f"channels.list(mine=true) returned {len(items)} channel(s)")
+    for ch in items:
+        sn = ch.get("snippet", {})
+        print(f"  - {ch['id']}  title={sn.get('title')!r}  customUrl={sn.get('customUrl')!r}")
+
+    # 2) Чи існує очікуваний канал і як він називається (публічні дані)
+    try:
+        exp = yt.channels().list(part="id,snippet", id=expected).execute().get("items", [])
+    except HttpError as exc:
+        exp = []
+        print("channels.list(id=expected) failed: " + _safe_http_error(exc))
+    if exp:
+        sn = exp[0].get("snippet", {})
+        print(f"Expected channel exists: {exp[0]['id']}  title={sn.get('title')!r}  customUrl={sn.get('customUrl')!r}")
+    else:
+        print("Expected channel ID was NOT found on YouTube (typo or deleted channel?)")
+
+    # 3) Висновок — захист від чужого каналу лишається
+    ids = [ch["id"] for ch in items]
+    if len(items) == 1 and ids[0] == expected:
+        print("Authorized channel:", items[0]["snippet"]["title"], expected)
+        return
+    if not items:
+        reason = ("NO CHANNEL: the token belongs to a Google identity without a YouTube channel. "
+                  "Most likely the consent screen was approved as the Google account itself, not as the "
+                  "'Pip & Cloud' channel (brand account). Re-authorize and pick the channel.")
+    elif expected in ids:
+        reason = f"AMBIGUOUS: token sees {len(items)} channels including the expected one."
+    elif not exp:
+        reason = "WRONG ID: expected channel ID does not exist; check vars.PIP_YT_CHANNEL_ID."
+    else:
+        reason = (f"WRONG CHANNEL: token belongs to {ids}, expected {expected}. "
+                  "Re-authorize and pick the 'Pip & Cloud' channel on the consent screen.")
+    raise ValueError(reason)
 
 def main():
     parser = argparse.ArgumentParser()
