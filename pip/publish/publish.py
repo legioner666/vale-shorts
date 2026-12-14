@@ -5,6 +5,7 @@ Modes:
   dry-run  - read-only: validate every package in pip/queue
   plan     - read-only: show which slot each ready package would get (no network)
   pilot    - upload pip-000 (status=test) as PRIVATE without a date; never uploads twice
+  now      - publish the given ready keys (--keys) PUBLIC immediately; needs approved=true (paused only stops `queue`)
   queue    - upload ready packages whose slot is within upload_ahead_days, as PRIVATE + scheduled publishAt
              (YouTube itself publishes at the slot). Requires settings.approved=true and paused=false.
   report   - refresh pip/reports/REPORT.md with status and counters
@@ -235,8 +236,8 @@ def youtube_client():
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
 
 
-def body_for(m, key, publish_at=None):
-    status = {"privacyStatus": "private", "selfDeclaredMadeForKids": m["madeForKids"] is True,
+def body_for(m, key, publish_at=None, privacy="private"):
+    status = {"privacyStatus": privacy, "selfDeclaredMadeForKids": m["madeForKids"] is True,
               "containsSyntheticMedia": bool(m.get("containsSyntheticMedia", False)),
               "license": "youtube", "embeddable": True}
     if publish_at:
@@ -304,21 +305,23 @@ def set_thumbnail_if_ready(yt, key, folder, entry):
         print(f"  {key}: thumbnail not set: {entry['thumbnail_error']}")
 
 
-def do_upload(yt, key, folder, m, ledger, publish_at=None):
+def do_upload(yt, key, folder, m, ledger, publish_at=None, public_now=False):
     settings = load(PIP / "settings.json")
-    verdict = validate(folder, settings) if publish_at else None
-    if publish_at and not verdict.startswith("READY"):
+    if public_now:
+        settings = {**settings, "paused": False}  # «зараз» вимагає лише approved=true
+    verdict = validate(folder, settings) if (publish_at or public_now) else None
+    if (publish_at or public_now) and not verdict.startswith("READY"):
         raise ValueError(f"{key}: {verdict}")
     existing = find_by_marker(yt, key)
     if existing:
         print(f"  {key}: already on YouTube as {existing['id']} — recording, not uploading again")
         ledger[key] = {"videoId": existing["id"], "state": "reconciled", "publishAt": existing["status"].get("publishAt") or publish_at}
         return ledger[key]
-    resp = upload(yt, folder / "video.mp4", body_for(m, key, publish_at))
-    ledger[key] = {"videoId": resp["id"], "state": "scheduled" if publish_at else "private-test",
-                   "publishAt": publish_at, "uploaded": iso(now())}
+    resp = upload(yt, folder / "video.mp4", body_for(m, key, publish_at, "public" if public_now else "private"))
+    ledger[key] = {"videoId": resp["id"], "state": "published" if public_now else ("scheduled" if publish_at else "private-test"),
+                   "publishAt": iso(now()) if public_now else publish_at, "uploaded": iso(now())}
     save_ledger(ledger)  # save after every upload
-    print(f"  {key}: uploaded {resp['id']} " + (f"scheduled {publish_at}" if publish_at else "(private, no date)"))
+    print(f"  {key}: uploaded {resp['id']} " + ("PUBLIC now" if public_now else (f"scheduled {publish_at}" if publish_at else "(private, no date)")))
     return ledger[key]
 
 
@@ -345,7 +348,8 @@ def write_report(yt, ledger):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--mode", required=True, choices=["verify", "dry-run", "plan", "pilot", "queue", "report"])
+    parser.add_argument("--mode", required=True, choices=["verify", "dry-run", "plan", "pilot", "now", "queue", "report"])
+    parser.add_argument("--keys", default="", help="for --mode now: comma-separated pip-NNN")
     args = parser.parse_args()
     if args.mode == "verify":
         verify_channel()
@@ -390,6 +394,21 @@ def main():
             print(f"Pilot uploaded as PRIVATE: https://youtu.be/{ledger[key]['videoId']} — check it in YouTube Studio.")
         save_ledger(ledger)
         return
+    if args.mode == "now":
+        keys = [k.strip() for k in args.keys.split(",") if k.strip()]
+        if not keys or any(not re.fullmatch(r"pip-[0-9]{3}", k) for k in keys):
+            raise ValueError("--keys must list pip-NNN packages")
+        if settings.get("approved") is not True:
+            raise ValueError("approved must be true in pip/settings.json to publish")
+        for k in keys:
+            folder = PIP / "queue" / k
+            m = load(folder / "meta.json")
+            if ledger.get(k, {}).get("videoId"):
+                print(f"  {k}: already uploaded https://youtu.be/{ledger[k]['videoId']}")
+                continue
+            do_upload(yt, k, folder, m, ledger, public_now=True)
+            print(f"  {k}: https://youtu.be/{ledger[k]['videoId']}")
+        save_ledger(ledger)
     if args.mode == "queue":
         if settings.get("approved") is not True or settings.get("paused") is not False:
             print("Queue is locked: approved must be true and paused false in pip/settings.json. Nothing uploaded.")

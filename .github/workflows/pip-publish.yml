@@ -12,8 +12,12 @@ on:
       mode:
         description: "dry-run / plan / verify = лише перевірка · pilot = тестове PRIVATE-завантаження pip-000 · queue = завантажити серії, яким настав час · report = оновити звіт"
         type: choice
-        options: [dry-run, plan, verify, pilot, queue, report]
+        options: [dry-run, plan, verify, pilot, now, queue, report]
         default: dry-run
+      keys:
+        description: "Лише для now: які серії опублікувати зараз, напр. pip-002,pip-003"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -46,9 +50,10 @@ jobs:
           PIP_YT_CLIENT_SECRET: ${{ secrets.PIP_YT_CLIENT_SECRET }}
           PIP_YT_REFRESH_TOKEN: ${{ secrets.PIP_YT_REFRESH_TOKEN }}
           PIP_YT_CHANNEL_ID: ${{ vars.PIP_YT_CHANNEL_ID }}
-        run: python pip/publish/publish.py --mode "$MODE"
+          KEYS: ${{ inputs.keys }}
+        run: python pip/publish/publish.py --mode "$MODE" --keys "$KEYS"
       - name: Save ledger and report
-        if: always() && (env.MODE == 'pilot' || env.MODE == 'queue' || env.MODE == 'report')
+        if: always() && (env.MODE == 'pilot' || env.MODE == 'now' || env.MODE == 'queue' || env.MODE == 'report')
         run: |
           git config user.name "pip-publish-bot"
           git config user.email "pip-publish-bot@users.noreply.github.com"
