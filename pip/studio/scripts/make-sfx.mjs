@@ -168,8 +168,8 @@ writeWav('chime.wav', make(1.6, (b, n) => {
   });
 }));
 
-// music — легкий фоновий луп 10 с, 120 BPM: C – G – Am – F, плюс бас
-writeWav('music.wav', make(10.2, (b) => {
+// music — легкий фоновий луп 26 с, 120 BPM: C – G – Am – F, плюс бас (затухання робить композиція)
+writeWav('music.wav', make(26.2, (b) => {
   const beat = 0.5;
   const chords = [
     [261.63, 329.63, 392.0],
@@ -178,7 +178,7 @@ writeWav('music.wav', make(10.2, (b) => {
     [174.61, 220.0, 261.63],
   ];
   const bass = [130.81, 98.0, 110.0, 87.31];
-  for (let bar = 0; bar < 5; bar++) {
+  for (let bar = 0; bar < 13; bar++) {
     const ch = chords[bar % 4];
     for (let e = 0; e < 8; e++) {
       const t0 = (bar * 4 + e * 0.5) * beat;
@@ -191,9 +191,59 @@ writeWav('music.wav', make(10.2, (b) => {
       b[bs + i] += Math.sin(2 * Math.PI * bass[bar % 4] * t) * env(t, 0.01, 0.6) * 0.35;
     }
   }
-  // м'який фейд у кінці
-  for (let i = 0; i < b.length; i++) {
+}), 0.7);
+
+// ---------- додаткові ефекти для серій ----------
+const tone = (b, st, f0, f1, dur, amp, dec = 0.08) => {
+  let ph = 0;
+  for (let i = 0; i < dur * SR && st + i < b.length; i++) {
     const t = i / SR;
-    if (t > 9.2) b[i] *= Math.max(0, (10.2 - t) / 1.0);
+    ph += (2 * Math.PI * (f0 + (f1 - f0) * (t / dur))) / SR;
+    b[st + i] += Math.sin(ph) * env(t, 0.003, dec) * amp;
   }
+};
+// drip — крапля
+writeWav('drip.wav', make(0.3, (b) => tone(b, 0, 900, 2200, 0.12, 1, 0.04)), 0.7);
+// twinkle — сніжинки/чари
+writeWav('twinkle.wav', make(1.4, (b) => {
+  [2093, 2637, 3136, 2637, 3520, 4186].forEach((f, k) => tone(b, Math.floor(k * 0.11 * SR), f, f, 0.5, 0.5, 0.12));
+}), 0.6);
+// step — м'який крок
+writeWav('step.wav', make(0.15, (b, n) => {
+  let lp = 0;
+  for (let i = 0; i < n; i++) { const t = i / SR; lp += 0.15 * (rnd() - lp); b[i] = (lp + Math.sin(2 * Math.PI * 120 * t) * 0.3) * env(t, 0.002, 0.03); }
+}), 0.7);
+// chirp — пташка
+writeWav('chirp.wav', make(0.7, (b) => {
+  [0, 0.16, 0.32].forEach((d, k) => tone(b, Math.floor(d * SR), 3200 + k * 300, 4400 + k * 200, 0.09, 0.8, 0.05));
+}), 0.6);
+// splash — плюх у воду
+writeWav('splash.wav', make(0.9, (b, n) => {
+  let lp = 0;
+  for (let i = 0; i < n; i++) { const t = i / SR; lp += 0.35 * (rnd() - lp); b[i] = lp * env(t, 0.005, 0.18); }
+  for (let k = 0; k < 10; k++) tone(b, Math.floor((0.05 + rnd() * 0.5 + 0.5) * 0.4 * SR), 700 + rnd() * 900, 1600 + rnd() * 900, 0.08, 0.35, 0.03);
+}), 0.8);
+// rustle — шурхіт паперу/листя
+writeWav('rustle.wav', make(0.8, (b, n) => {
+  let hp = 0, prev = 0;
+  for (let i = 0; i < n; i++) { const t = i / SR; const x = rnd(); hp = 0.8 * (hp + x - prev); prev = x; const crackle = rnd() > 0.96 ? 1.5 : 1; b[i] = hp * 0.5 * crackle * Math.sin(Math.PI * t / 0.8); }
+}), 0.6);
+// tick — годинник/нетерпіння
+writeWav('tick.wav', make(2.0, (b) => { for (let k = 0; k < 4; k++) tone(b, Math.floor(k * 0.5 * SR), k % 2 ? 1800 : 2200, k % 2 ? 1800 : 2200, 0.04, 1, 0.01); }), 0.6);
+// heartbeat — серце (страх)
+writeWav('heartbeat.wav', make(1.6, (b) => { [0, 0.22, 0.8, 1.02].forEach((d, k) => tone(b, Math.floor(d * SR), 70, 45, 0.15, k % 2 ? 0.7 : 1, 0.05)); }), 0.8);
+// puff — Хмарка дмухає
+writeWav('puff.wav', make(0.9, (b, n) => {
+  let lp = 0;
+  for (let i = 0; i < n; i++) { const t = i / SR; lp += 0.12 * (rnd() - lp); b[i] = lp * Math.min(1, t / 0.08) * Math.exp(-Math.max(0, t - 0.2) / 0.25); }
+}), 0.9);
+// pat — шльоп (сніг, тісто)
+writeWav('pat.wav', make(0.12, (b, n) => {
+  let lp = 0;
+  for (let i = 0; i < n; i++) { const t = i / SR; lp += 0.4 * (rnd() - lp); b[i] = lp * env(t, 0.001, 0.02); }
+}), 0.7);
+// lullaby — тиха колискова (на ніч), 6 с
+writeWav('lullaby.wav', make(6.5, (b) => {
+  const mel = [659.25, 587.33, 523.25, 587.33, 659.25, 659.25, 659.25, 0, 587.33, 587.33, 587.33, 0];
+  mel.forEach((f, k) => { if (f) pluckInto(b, Math.floor(k * 0.5 * SR), f, 0.6, 0.997); });
 }), 0.7);
