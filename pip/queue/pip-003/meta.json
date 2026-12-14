@@ -1,0 +1,53 @@
+{
+  "schema": "pip-queue/1",
+  "key": "pip-003",
+  "status": "ready",
+  "series": "Pip & Cloud",
+  "episode": 3,
+  "title": "Pip Lost His Balloon! 🎈 | Pip & Cloud",
+  "description": "A gust of wind steals Pip's favourite balloon — straight into the tree. Who can reach it?\n\nA tiny paper cut-out story with no words — just feelings.\n\n#shorts #animation #balloon",
+  "tags": [
+    "pip and cloud",
+    "balloon",
+    "paper animation",
+    "cute animation",
+    "bird",
+    "kindness",
+    "wholesome",
+    "short story"
+  ],
+  "language": "en",
+  "categoryId": "1",
+  "madeForKids": null,
+  "containsSyntheticMedia": false,
+  "publishAfter": null,
+  "files": {
+    "video": {
+      "name": "video.mp4",
+      "sha256": "b361444d27bdf8f161b1ad8560af01d009d95d040b980583f856fae7ea7de1b9",
+      "duration_s": 20.01,
+      "width": 1080,
+      "height": 1920
+    },
+    "cover": {
+      "name": "cover.jpg",
+      "sha256": "a9bf2ac67dcc813438c4e2cb37d00bccd56903c48be574acd96335bbf976bebb",
+      "bytes": 169438
+    }
+  },
+  "checks": [
+    "✓ кодек H.264: h264",
+    "✓ піксельний формат yuv420p: yuv420p",
+    "✓ обмежений діапазон (tv): tv",
+    "✓ розмір 1080×1920: 1080×1920",
+    "✓ 30 fps: 30/1",
+    "✓ є звук AAC: aac",
+    "✓ тривалість: 20.01 с",
+    "✓ декодується без помилок",
+    "✓ усі 600 кадрів цілі (без плиток)",
+    "✓ faststart"
+  ],
+  "producedBy": "claude",
+  "producedAt": "2026-12-14T19:32:11.319Z",
+  "source": "pip/studio (Remotion)"
+}
