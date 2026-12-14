@@ -1,0 +1,53 @@
+{
+  "schema": "pip-queue/1",
+  "key": "pip-004",
+  "status": "ready",
+  "series": "Pip & Cloud",
+  "episode": 4,
+  "title": "This Seed Only Grows When You Look Away 🌱 | Pip & Cloud",
+  "description": "Pip waters his seed and waits… and waits… Maybe it's just a little shy?\n\nA tiny paper cut-out story with no words — just feelings.\n\n#shorts #animation #flower",
+  "tags": [
+    "pip and cloud",
+    "seed",
+    "flower",
+    "paper animation",
+    "cute animation",
+    "patience",
+    "wholesome",
+    "short story"
+  ],
+  "language": "en",
+  "categoryId": "1",
+  "madeForKids": null,
+  "containsSyntheticMedia": false,
+  "publishAfter": null,
+  "files": {
+    "video": {
+      "name": "video.mp4",
+      "sha256": "481eaaba412591354ec708235a2482a0647d1473c8428da7ea8862a765aa44ff",
+      "duration_s": 20.01,
+      "width": 1080,
+      "height": 1920
+    },
+    "cover": {
+      "name": "cover.jpg",
+      "sha256": "914d6b6ee6194af8295ea7aa518824a919645ba6c92c88f6181dd0d7b3591ac0",
+      "bytes": 188438
+    }
+  },
+  "checks": [
+    "✓ кодек H.264: h264",
+    "✓ піксельний формат yuv420p: yuv420p",
+    "✓ обмежений діапазон (tv): tv",
+    "✓ розмір 1080×1920: 1080×1920",
+    "✓ 30 fps: 30/1",
+    "✓ є звук AAC: aac",
+    "✓ тривалість: 20.01 с",
+    "✓ декодується без помилок",
+    "✓ усі 600 кадрів цілі (без плиток)",
+    "✓ faststart"
+  ],
+  "producedBy": "claude",
+  "producedAt": "2026-12-14T19:37:03.452Z",
+  "source": "pip/studio (Remotion)"
+}
