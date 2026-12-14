@@ -1,0 +1,41 @@
+name: pip-publish (preflight)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Read-only preflight mode"
+        type: choice
+        options: [dry-run, verify]
+        default: dry-run
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pip-publish
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install YouTube client
+        if: inputs.mode == 'verify'
+        run: pip install -q -r requirements.txt
+      - name: Validate queue
+        if: inputs.mode == 'dry-run'
+        run: python pip/publish/publish.py --mode dry-run
+      - name: Verify Pip channel
+        if: inputs.mode == 'verify'
+        env:
+          PIP_YT_CLIENT_ID: ${{ secrets.PIP_YT_CLIENT_ID }}
+          PIP_YT_CLIENT_SECRET: ${{ secrets.PIP_YT_CLIENT_SECRET }}
+          PIP_YT_REFRESH_TOKEN: ${{ secrets.PIP_YT_REFRESH_TOKEN }}
+          PIP_YT_CHANNEL_ID: ${{ vars.PIP_YT_CHANNEL_ID }}
+        run: python pip/publish/publish.py --mode verify
