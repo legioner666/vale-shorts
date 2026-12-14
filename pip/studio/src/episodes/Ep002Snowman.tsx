@@ -225,4 +225,4 @@ export const Ep002Snowman: React.FC = () => {
 };
 
 // кадр для обкладинки
-export const COVER002 = {frame: 560, title: "Pip's Snowman Is Melting!", sub: 'Pip & Cloud'};
+export const COVER002 = {frame: 150, title: "OH NO, SUN!", sub: 'Pip & Cloud'};

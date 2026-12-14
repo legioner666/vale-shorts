@@ -4,7 +4,7 @@ import {useCurrentFrame} from 'remotion';
 import {ARMS, Burst, Cap, Captions, Cloud, FloatHearts, Frame, GROUND, Ground, Hills, hop, lerp, paper, Pip, PipPose, R, Sfx, Sound, springAt, squash, Stage, wobble} from '../lib/kit';
 
 export const EP004 = {id: 'Pip004', key: 'pip-004', duration: 600};
-export const COVER004 = {frame: 470, title: 'This Seed Only Grows When You Look Away', sub: 'Pip & Cloud'};
+export const COVER004 = {frame: 180, title: "GROW… PLEASE?", sub: 'Pip & Cloud'};
 
 const theme = paper();
 const MX = 660;

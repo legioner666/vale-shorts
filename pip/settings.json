@@ -3,7 +3,30 @@
   "paused": true,
   "madeForKids": true,
   "channelName": "Pip & Cloud",
-  "productionApproval": "awaiting_atlas",
-  "slots": [],
-  "pilotKey": "pip-000"
+  "productionApproval": "approved_by_owner_2026-12-14",
+  "slots": {
+    "weekday": [
+      "22:00"
+    ],
+    "weekend": [
+      "14:00"
+    ]
+  },
+  "pilotKey": "pip-000",
+  "order": [
+    "pip-002",
+    "pip-003",
+    "pip-009",
+    "pip-001",
+    "pip-010",
+    "pip-007",
+    "pip-008",
+    "pip-005",
+    "pip-006",
+    "pip-004"
+  ],
+  "_slots_note": "UTC. Weekday 22:00 = US East 5 PM / US West 2 PM / UK 10 PM (after school). Weekend 14:00 = US East 9 AM / UK 2 PM (weekend morning). One Short per day.",
+  "upload_ahead_days": 2,
+  "max_uploads_per_run": 2,
+  "min_lead_minutes": 90
 }

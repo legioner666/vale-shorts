@@ -4,7 +4,7 @@ import {random, useCurrentFrame} from 'remotion';
 import {ARMS, Burst, Cap, Captions, Cloud, FloatHearts, Frame, GROUND, Ground, Hills, hop, lerp, paper, Pip, PipPose, R, Sfx, Sound, springAt, squash, Stage, Sun, wobble} from '../lib/kit';
 
 export const EP008 = {id: 'Pip008', key: 'pip-008', duration: 600};
-export const COVER008 = {frame: 470, title: 'Pip Ran Out of Paint!', sub: 'Pip & Cloud'};
+export const COVER008 = {frame: 200, title: "NO PAINT?!", sub: 'Pip & Cloud'};
 
 const theme = paper();
 const EX = 700; // мольберт

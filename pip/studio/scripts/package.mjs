@@ -21,6 +21,7 @@ if (!/^pip-\d{3}$/.test(key ?? '')) throw new Error('--key має бути pip-N
 for (const f of [video, cover, metaFile]) if (!f || !fs.existsSync(f)) throw new Error(`немає файлу: ${f}`);
 
 const ep = JSON.parse(fs.readFileSync(metaFile, 'utf8'));
+if (!ep.description && ep.hook) ep.description = ep.hook; // повний опис дописує scripts/refresh-meta.py
 for (const k of ['title', 'description', 'tags']) if (!ep[k]) throw new Error(`у ${metaFile} немає поля ${k}`);
 if (ep.title.length > 100) throw new Error(`title довший за 100 символів (${ep.title.length})`);
 if (ep.tags.join(',').length > 450) throw new Error('теги задовгі (ліміт YouTube ~500 символів)');

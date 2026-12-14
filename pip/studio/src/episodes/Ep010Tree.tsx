@@ -4,7 +4,7 @@ import {useCurrentFrame} from 'remotion';
 import {ARMS, Cap, Captions, Cloud, FloatHearts, Frame, GROUND, Ground, Hills, hop, lerp, paper, Pip, PipPose, R, Sfx, Sound, springAt, squash, Stage, Tree, wobble} from '../lib/kit';
 
 export const EP010 = {id: 'Pip010', key: 'pip-010', duration: 750};
-export const COVER010 = {frame: 300, title: 'Everything Got Stuck in the Tree!', sub: 'Pip & Cloud'};
+export const COVER010 = {frame: 300, title: "ALL STUCK!", sub: 'Pip & Cloud'};
 
 const theme = paper();
 const PX = 330;

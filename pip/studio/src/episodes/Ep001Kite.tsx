@@ -4,7 +4,7 @@ import {Easing, useCurrentFrame} from 'remotion';
 import {ARMS, Cap, Captions, Cloud, FloatHearts, Frame, GROUND, Ground, Hills, hop, lerp, paper, Pip, PipPose, R, Sfx, Sound, springAt, squash, Stage, wobble} from '../lib/kit';
 
 export const EP001 = {id: 'Pip001', key: 'pip-001', duration: 600};
-export const COVER001 = {frame: 520, title: 'Pip Needs Wind for His Kite!', sub: 'Pip & Cloud'};
+export const COVER001 = {frame: 215, title: "NO WIND?!", sub: 'Pip & Cloud'};
 
 const theme = paper();
 

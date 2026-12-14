@@ -38,7 +38,7 @@ const Cover: React.FC<{ep: Ep}> = ({ep}) => {
         <ep.Comp />
       </CoverCtx.Provider>
       <div style={{position: 'absolute', top: 150, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 26}}>
-        <div style={{...strip, fontSize: 104, lineHeight: 1.05, maxWidth: 940, padding: '24px 40px 30px', transform: 'rotate(-2.5deg)'}}>{ep.cover.title}</div>
+        <div style={{...strip, fontSize: ep.cover.title.length <= 13 ? 150 : 124, lineHeight: 1.0, maxWidth: 960, padding: '26px 46px 34px', transform: 'rotate(-2.5deg)'}}>{ep.cover.title}</div>
         <div style={{...strip, fontSize: 56, padding: '8px 30px 12px', transform: 'rotate(3deg)'}}>{ep.cover.sub}</div>
       </div>
     </Frame>

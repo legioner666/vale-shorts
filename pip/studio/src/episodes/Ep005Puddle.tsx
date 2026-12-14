@@ -4,7 +4,7 @@ import {useCurrentFrame} from 'remotion';
 import {ARMS, Burst, Cap, Captions, Cloud, FloatHearts, Frame, GROUND, Ground, Hills, hop, lerp, paper, Pip, PipPose, R, Sfx, Sound, springAt, squash, Stage, wobble} from '../lib/kit';
 
 export const EP005 = {id: 'Pip005', key: 'pip-005', duration: 600};
-export const COVER005 = {frame: 430, title: 'Pip vs. the Giant Puddle!', sub: 'Pip & Cloud'};
+export const COVER005 = {frame: 112, title: "TOO BIG!", sub: 'Pip & Cloud'};
 
 const theme = paper();
 const PUD = {x: 520, rx: 220, ry: 44};

@@ -4,7 +4,7 @@ import {Easing, useCurrentFrame} from 'remotion';
 import {ARMS, Cap, Captions, Cloud, FloatHearts, Frame, GROUND, Ground, Hills, hop, lerp, paper, Pip, PipPose, R, Sfx, Sound, squash, Stage, Tree, wobble} from '../lib/kit';
 
 export const EP003 = {id: 'Pip003', key: 'pip-003', duration: 600};
-export const COVER003 = {frame: 560, title: 'Pip Lost His Balloon!', sub: 'Pip & Cloud'};
+export const COVER003 = {frame: 220, title: "COME BACK!", sub: 'Pip & Cloud'};
 
 const theme = paper();
 const caps: Cap[] = [

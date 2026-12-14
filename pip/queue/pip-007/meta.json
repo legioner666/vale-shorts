@@ -4,17 +4,20 @@
   "status": "ready",
   "series": "Pip & Cloud",
   "episode": 7,
-  "title": "Tiny Ants Carry Pip's Big Cake! 🎂 | Pip & Cloud",
-  "description": "Pip baked a giant cake for Cloud — way too heavy to carry. Luckily, some tiny friends know about teamwork.\n\nA tiny paper cut-out story with no words — just feelings.\n\n#shorts #animation #cake",
+  "title": "Tiny Ants Carry a Giant Cake! 🎂 | Pip & Cloud",
+  "description": "Pip baked a giant cake for Cloud, way too heavy to carry. Luckily, some tiny friends know about teamwork.\n\nPip & Cloud are two little friends who solve tiny problems together. No words needed, so every child can follow along.\n\n💛 Lesson: together we can do big things, and sharing is sweet.\n\n#shorts #kidscartoon #pipandcloud",
   "tags": [
     "pip and cloud",
+    "kids cartoon",
+    "cartoon for kids",
+    "animated short",
+    "paper animation",
+    "story for kids",
+    "preschool",
     "cake",
     "ants",
     "teamwork",
-    "paper animation",
-    "cute animation",
-    "sharing",
-    "short story"
+    "sharing"
   ],
   "language": "en",
   "categoryId": "1",
@@ -31,8 +34,8 @@
     },
     "cover": {
       "name": "cover.jpg",
-      "sha256": "3e7117741ade6586ef69891be00dc9d3b44a3169e20ca4c1f81e0d82615c9642",
-      "bytes": 192834
+      "sha256": "f2fc91be90739b3396ccf977b80149a1a5ab59fd6dcb4d93fdf58674af895511",
+      "bytes": 161118
     }
   },
   "checks": [

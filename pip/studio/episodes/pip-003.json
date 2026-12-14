@@ -2,17 +2,13 @@
   "episode": 3,
   "status": "ready",
   "duration_s": 20,
-  "title": "Pip Lost His Balloon! 🎈 | Pip & Cloud",
-  "description": "A gust of wind steals Pip's favourite balloon — straight into the tree. Who can reach it?\n\nA tiny paper cut-out story with no words — just feelings.\n\n#shorts #animation #balloon",
+  "title": "Pip's Balloon Flew Into a Tree! 🎈 | Pip & Cloud",
   "tags": [
-    "pip and cloud",
     "balloon",
-    "paper animation",
-    "cute animation",
     "bird",
-    "kindness",
-    "wholesome",
-    "short story"
+    "kindness"
   ],
-  "madeForKids": true
+  "madeForKids": true,
+  "hook": "A gust of wind steals Pip's favorite balloon. A little bird has an idea.",
+  "lesson": "💛 Lesson: kindness comes back to you."
 }

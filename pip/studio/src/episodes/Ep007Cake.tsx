@@ -4,7 +4,7 @@ import {useCurrentFrame} from 'remotion';
 import {ARMS, Cap, Captions, Cloud, FloatHearts, Frame, GROUND, Ground, Hills, hop, lerp, paper, Pip, PipPose, R, Sfx, Sound, squash, Stage, wobble} from '../lib/kit';
 
 export const EP007 = {id: 'Pip007', key: 'pip-007', duration: 600};
-export const COVER007 = {frame: 380, title: 'Tiny Ants Carry Pip’s Big Cake!', sub: 'Pip & Cloud'};
+export const COVER007 = {frame: 170, title: "TOO HEAVY!", sub: 'Pip & Cloud'};
 
 const theme = paper();
 const N_ANTS = 6;
