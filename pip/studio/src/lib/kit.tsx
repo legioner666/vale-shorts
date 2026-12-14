@@ -48,6 +48,7 @@ export type PipPose = {
   armR?: [number, number];
   shake?: number; // тремтіння
   scale?: number;
+  silhouette?: string; // лише силует цього кольору (тінь)
 };
 export const ARMS = {
   down: {armL: [-R - 22, -40] as [number, number], armR: [R + 22, -40] as [number, number]},
@@ -114,6 +115,17 @@ export const Pip: React.FC<{theme: Theme; pose: PipPose}> = ({theme: t, pose}) =
     </g>
   );
   const jitter = shake;
+  if (pose.silhouette) {
+    const c = pose.silhouette;
+    const armS = (to: [number, number], side: number) => <path d={`M${side * R * 0.78},${-R * 0.95} L${to[0]},${to[1]}`} stroke={c} strokeWidth={30} strokeLinecap="round" />;
+    return (
+      <g transform={`translate(${x} ${base}) rotate(${lean}) scale(${sx * scale} ${sy * scale})`}>
+        {armS(armL, -1)}
+        {armS(armR, 1)}
+        <ellipse cx={0} cy={-R} rx={R} ry={R} fill={c} />
+      </g>
+    );
+  }
   return (
     <g transform={`translate(${x + jitter} ${base}) rotate(${lean}) scale(${sx * scale} ${sy * scale})`}>
       <g filter={sf(t)}>
@@ -318,9 +330,16 @@ export const Captions: React.FC<{theme: Theme; caps: Cap[]; f: number; total: nu
 };
 
 export type Sfx = [number, string, number];
-export const Sound: React.FC<{sfx: Sfx[]; total: number; music?: string; musicVol?: number}> = ({sfx, total, music = 'music.wav', musicVol = 0.32}) => (
+// boost: [від, до] — на цьому відрізку музика голосніша (наприклад, танець)
+export const Sound: React.FC<{sfx: Sfx[]; total: number; music?: string; musicVol?: number; boost?: [number, number]}> = ({sfx, total, music = 'music.wav', musicVol = 0.32, boost}) => (
   <>
-    <Audio src={staticFile(`sfx/${music}`)} volume={(fr) => interpolate(fr, [0, 10, total - 30, total], [0, musicVol, musicVol, 0], clampOpt)} />
+    <Audio
+      src={staticFile(`sfx/${music}`)}
+      volume={(fr) =>
+        interpolate(fr, [0, 10, total - 30, total], [0, musicVol, musicVol, 0], clampOpt) *
+        (boost ? 1 + interpolate(fr, [boost[0], boost[0] + 10, boost[1] - 10, boost[1]], [0, 0.7, 0.7, 0], clampOpt) : 1)
+      }
+    />
     {sfx.map(([at, file, vol], i) => (
       <Sequence key={i} from={at} layout="none">
         <Audio src={staticFile(`sfx/${file}`)} volume={vol} />
