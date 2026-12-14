@@ -5,6 +5,7 @@ import {loadFonts} from './fonts';
 import {Scene} from './Scene';
 import {CAPTIONS, COVER_TITLE, DURATION, FPS, H, Lang, SFX, W} from './story';
 import {StyleId, THEMES} from './themes';
+import {EpisodeCompositions} from './episodes';
 
 loadFonts();
 
@@ -93,6 +94,7 @@ export const Root: React.FC = () => (
       defaultProps={{style: 'paper' as StyleId, lang: 'en' as Lang, sound: true}}
     />
     <Still id="TestCover" component={Cover} width={W} height={H} defaultProps={{style: 'paper' as StyleId, lang: 'en' as Lang}} />
+    <EpisodeCompositions />
     <Still id="StyleFrame" component={StyleFrame} width={W} height={H} defaultProps={{style: 'pixel' as StyleId, lang: 'en' as Lang, at: 120}} />
   </>
 );

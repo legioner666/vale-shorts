@@ -1,0 +1,53 @@
+{
+  "schema": "pip-queue/1",
+  "key": "pip-002",
+  "status": "ready",
+  "series": "Pip & Cloud",
+  "episode": 2,
+  "title": "Pip's Snowman Is Melting! ⛄ | Pip & Cloud",
+  "description": "Pip built a snowman friend… then the sun came out. Luckily, Cloud knows a trick.\n\nA tiny paper cut-out story with no words — just feelings.\n\n#shorts #animation #snowman",
+  "tags": [
+    "pip and cloud",
+    "snowman",
+    "paper animation",
+    "cute animation",
+    "winter",
+    "wholesome",
+    "friendship",
+    "short story"
+  ],
+  "language": "en",
+  "categoryId": "1",
+  "madeForKids": null,
+  "containsSyntheticMedia": false,
+  "publishAfter": null,
+  "files": {
+    "video": {
+      "name": "video.mp4",
+      "sha256": "87020851bc3a2419a9134bb6b95bfab2c210faf354d05fb5ec5b902138dd1d2e",
+      "duration_s": 20.01,
+      "width": 1080,
+      "height": 1920
+    },
+    "cover": {
+      "name": "cover.jpg",
+      "sha256": "4883dde16ad84c88597c92db1431aeac44ff668beec835db1702f8b93b7ff64d",
+      "bytes": 202004
+    }
+  },
+  "checks": [
+    "✓ кодек H.264: h264",
+    "✓ піксельний формат yuv420p: yuv420p",
+    "✓ обмежений діапазон (tv): tv",
+    "✓ розмір 1080×1920: 1080×1920",
+    "✓ 30 fps: 30/1",
+    "✓ є звук AAC: aac",
+    "✓ тривалість: 20.01 с",
+    "✓ декодується без помилок",
+    "✓ усі 600 кадрів цілі (без плиток)",
+    "✓ faststart"
+  ],
+  "producedBy": "claude",
+  "producedAt": "2026-12-14T18:47:50.020Z",
+  "source": "pip/studio (Remotion)"
+}

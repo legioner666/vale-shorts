@@ -1,0 +1,37 @@
+// Реєстр серій: композиція відео + обкладинка для кожної.
+import React from 'react';
+import {Composition} from 'remotion';
+import {CoverCtx, Frame} from '../lib/kit';
+import {THEMES} from '../themes';
+import {COVER002, EP002, Ep002Snowman} from './Ep002Snowman';
+
+type Ep = {id: string; key: string; duration: number; Comp: React.FC; cover: {frame: number; title: string; sub: string}};
+export const EPISODES: Ep[] = [{...EP002, Comp: Ep002Snowman, cover: COVER002}];
+
+// Обкладинка — окрема композиція тієї ж довжини; кадр задається при рендері (--frame).
+const Cover: React.FC<{ep: Ep}> = ({ep}) => {
+  const t = THEMES.paper;
+  const strip: React.CSSProperties = {fontFamily: t.text.font, color: t.text.color, background: t.text.bg, boxShadow: t.text.shadow, borderRadius: 6, textAlign: 'center'};
+  return (
+    <Frame bg={t.sky[1]}>
+      <CoverCtx.Provider value={true}>
+        <ep.Comp />
+      </CoverCtx.Provider>
+      <div style={{position: 'absolute', top: 150, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 26}}>
+        <div style={{...strip, fontSize: 104, lineHeight: 1.05, maxWidth: 940, padding: '24px 40px 30px', transform: 'rotate(-2.5deg)'}}>{ep.cover.title}</div>
+        <div style={{...strip, fontSize: 56, padding: '8px 30px 12px', transform: 'rotate(3deg)'}}>{ep.cover.sub}</div>
+      </div>
+    </Frame>
+  );
+};
+
+export const EpisodeCompositions: React.FC = () => (
+  <>
+    {EPISODES.map((ep) => (
+      <React.Fragment key={ep.id}>
+        <Composition id={ep.id} component={ep.Comp} durationInFrames={ep.duration} fps={30} width={1080} height={1920} />
+        <Composition id={`${ep.id}Cover`} component={() => <Cover ep={ep} />} durationInFrames={ep.duration} fps={30} width={1080} height={1920} />
+      </React.Fragment>
+    ))}
+  </>
+);
