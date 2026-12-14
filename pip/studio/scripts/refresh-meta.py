@@ -4,9 +4,9 @@ import hashlib, json, subprocess, sys
 from pathlib import Path
 STUDIO = Path(__file__).resolve().parents[1]
 QUEUE = STUDIO.parent / "queue"
-BASE_TAGS = ["pip and cloud", "kids cartoon", "cartoon for kids", "animated short", "paper animation", "story for kids", "preschool"]
+BASE_TAGS = ["pip and cloud", "kids cartoon", "cartoons for toddlers", "cartoon for kids", "animated short", "paper animation", "preschool"]
 FOOTER = ("\n\nPip & Cloud are two little friends who solve tiny problems together. No words needed, "
-          "so every child can follow along.\n\n{lesson}\n\n#shorts #kidscartoon #pipandcloud")
+          "so every kiddo can follow along. Great for snack time, car rides or winding down before nap time.\n\n{lesson}\n\n#shorts #kidscartoon #pipandcloud")
 sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
 keys = sys.argv[1:] or sorted(p.stem for p in (STUDIO / "episodes").glob("pip-0*.json") if p.stem != "pip-000")
 for key in keys:
