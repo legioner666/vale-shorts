@@ -1,0 +1,53 @@
+{
+  "schema": "pip-queue/1",
+  "key": "pip-008",
+  "status": "ready",
+  "series": "Pip & Cloud",
+  "episode": 8,
+  "title": "Pip Ran Out of Paint! 🌈 | Pip & Cloud",
+  "description": "Pip's painting is almost done… but every tube is empty. Rain + sun = ?\n\nA tiny paper cut-out story with no words — just feelings.\n\n#shorts #animation #rainbow",
+  "tags": [
+    "pip and cloud",
+    "rainbow",
+    "painting",
+    "paper animation",
+    "cute animation",
+    "colors",
+    "wholesome",
+    "short story"
+  ],
+  "language": "en",
+  "categoryId": "1",
+  "madeForKids": true,
+  "containsSyntheticMedia": false,
+  "publishAfter": null,
+  "files": {
+    "video": {
+      "name": "video.mp4",
+      "sha256": "3fb96647c4fcde6f75ecde25b0eec81264b62ffdd1d8e7461faeee34d434d87e",
+      "duration_s": 20.01,
+      "width": 1080,
+      "height": 1920
+    },
+    "cover": {
+      "name": "cover.jpg",
+      "sha256": "c31a773ec5dcc14408eccfebbf4b5d40bf2bce2266e116c0a1b66923bca41621",
+      "bytes": 207069
+    }
+  },
+  "checks": [
+    "✓ кодек H.264: h264",
+    "✓ піксельний формат yuv420p: yuv420p",
+    "✓ обмежений діапазон (tv): tv",
+    "✓ розмір 1080×1920: 1080×1920",
+    "✓ 30 fps: 30/1",
+    "✓ є звук AAC: aac",
+    "✓ тривалість: 20.01 с",
+    "✓ декодується без помилок",
+    "✓ усі 600 кадрів цілі (без плиток)",
+    "✓ faststart"
+  ],
+  "producedBy": "claude",
+  "producedAt": "2026-12-14T20:07:43.299Z",
+  "source": "pip/studio (Remotion)"
+}
