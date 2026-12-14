@@ -57,7 +57,8 @@ const meta = {
   tags: ep.tags,
   language: ep.language ?? 'en',
   categoryId: ep.categoryId ?? '1', // Film & Animation
-  madeForKids: ep.madeForKids ?? null, // null = рішення власника ще не прийняте → НЕ публікувати
+  // рішення власника (14.12: так) — з епізоду або з pip/settings.json; null → публікатор блокує
+  madeForKids: ep.madeForKids ?? (() => { try { return JSON.parse(fs.readFileSync(path.join(outRoot, '..', 'settings.json'), 'utf8')).madeForKids ?? null; } catch { return null; } })(),
   containsSyntheticMedia: ep.containsSyntheticMedia ?? false,
   publishAfter: ep.publishAfter ?? null,
   files: {
