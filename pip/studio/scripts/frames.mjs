@@ -20,5 +20,6 @@ for (const fr of list.split(',').map(Number)) {
 }
 const inputs = files.flatMap((f) => ['-i', f]);
 const sc = files.map((_, i) => `[${i}:v]scale=270:480[v${i}]`).join(';');
-execFileSync('ffmpeg', ['-y', '-v', 'error', ...inputs, '-filter_complex', `${sc};${files.map((_, i) => `[v${i}]`).join('')}hstack=inputs=${files.length}`, path.join(out, `${id}-sheet.png`)]);
+const filter = files.length > 1 ? `${sc};${files.map((_, i) => `[v${i}]`).join('')}hstack=inputs=${files.length}` : '[0:v]scale=270:480';
+execFileSync('ffmpeg', ['-y', '-v', 'error', ...inputs, '-filter_complex', filter, path.join(out, `${id}-sheet.png`)]);
 console.log('✓', path.join(out, `${id}-sheet.png`));
