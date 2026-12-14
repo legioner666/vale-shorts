@@ -16,7 +16,7 @@
   ],
   "language": "en",
   "categoryId": "1",
-  "madeForKids": null,
+  "madeForKids": true,
   "containsSyntheticMedia": false,
   "publishAfter": null,
   "files": {
