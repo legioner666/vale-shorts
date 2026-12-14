@@ -56,3 +56,15 @@ git add ../queue/pip-001 && git commit -m "pip: queue pip-001" && git push
 
 Приклад пакета: `pip/queue/pip-000/` (тестовий ролик, `status: test`).
 Сценарії: `pip/SCENARIOS.md`.
+
+## Публікація (робот Claude, `pip/publish/publish.py`)
+
+Розклад (UTC, по одному Short на день): **будні 22:00** (США Схід 17:00 / Захід 14:00, UK 22:00 — після школи), **вихідні 14:00** (США Схід 9:00 — ранок вихідного). Порядок — `order` у `pip/settings.json` (рейтинг Атласа). Відео завантажуються як **private із датою** за ≤2 дні до слоту; публікує сам YouTube точно в слот.
+
+Запуск: Actions → **pip-publish** → Run workflow:
+1. `verify` — ключ належить саме каналу `vars.PIP_YT_CHANNEL_ID`.
+2. `pilot` — тестове PRIVATE-завантаження pip-000 без дати; перевірити в YouTube Studio (Short, звук, «для дітей»).
+3. У `pip/settings.json`: `"approved": true`, `"paused": false` → далі все автоматично (розклад 07:41 і 17:41 UTC).
+
+Пауза: `"paused": true`. Журнал: `pip/publish/ledger.json`. Звіт: `pip/reports/REPORT.md`.
+Метадані/обкладинки до завантаження: правити `pip/studio/episodes/pip-NNN.json` → `python3 pip/studio/scripts/refresh-meta.py`.

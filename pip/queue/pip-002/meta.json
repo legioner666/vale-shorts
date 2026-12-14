@@ -4,17 +4,19 @@
   "status": "ready",
   "series": "Pip & Cloud",
   "episode": 2,
-  "title": "Pip's Snowman Is Melting! ⛄ | Pip & Cloud",
-  "description": "Pip built a snowman friend… then the sun came out. Luckily, Cloud knows a trick.\n\nA tiny paper cut-out story with no words — just feelings.\n\n#shorts #animation #snowman",
+  "title": "Oh No! The Sun Is Melting Pip's Snowman ⛄ | Pip & Cloud",
+  "description": "Pip builds a snowman friend… then the sun comes out. Can Cloud save the day?\n\nPip & Cloud are two little friends who solve tiny problems together. No words needed, so every child can follow along.\n\n💛 Lesson: good friends look after each other.\n\n#shorts #kidscartoon #pipandcloud",
   "tags": [
     "pip and cloud",
-    "snowman",
+    "kids cartoon",
+    "cartoon for kids",
+    "animated short",
     "paper animation",
-    "cute animation",
-    "winter",
-    "wholesome",
-    "friendship",
-    "short story"
+    "story for kids",
+    "preschool",
+    "snowman",
+    "winter cartoon",
+    "christmas cartoon for kids"
   ],
   "language": "en",
   "categoryId": "1",
@@ -31,8 +33,8 @@
     },
     "cover": {
       "name": "cover.jpg",
-      "sha256": "4883dde16ad84c88597c92db1431aeac44ff668beec835db1702f8b93b7ff64d",
-      "bytes": 202004
+      "sha256": "2285c21c9c004b1c9c07c1b219f1f01d6e2853bddf71649a85726f6849916336",
+      "bytes": 189275
     }
   },
   "checks": [

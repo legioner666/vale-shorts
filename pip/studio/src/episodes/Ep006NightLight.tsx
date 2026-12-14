@@ -4,7 +4,7 @@ import {Easing, random, useCurrentFrame} from 'remotion';
 import {ARMS, Cap, Captions, Cloud, Frame, GROUND, Ground, Hills, lerp, paper, Pip, PipPose, Sfx, Sound, springAt, Stage, Tree, wobble} from '../lib/kit';
 
 export const EP006 = {id: 'Pip006', key: 'pip-006', duration: 600};
-export const COVER006 = {frame: 470, title: 'Pip Is Afraid of the Dark', sub: 'Pip & Cloud'};
+export const COVER006 = {frame: 150, title: "WHO'S THERE?", sub: 'Pip & Cloud'};
 
 const theme = paper();
 const PX = 600;

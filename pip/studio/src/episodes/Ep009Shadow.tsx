@@ -4,7 +4,7 @@ import {useCurrentFrame} from 'remotion';
 import {ARMS, Cap, Captions, Cloud, FloatHearts, Frame, GROUND, Ground, Hills, hop, lerp, paper, Pip, PipPose, R, Sfx, Sound, springAt, squash, Stage, Sun, wobble} from '../lib/kit';
 
 export const EP009 = {id: 'Pip009', key: 'pip-009', duration: 600};
-export const COVER009 = {frame: 470, title: "Pip Can't Escape His Shadow!", sub: 'Pip & Cloud'};
+export const COVER009 = {frame: 45, title: "WHO IS THAT?!", sub: 'Pip & Cloud'};
 
 const theme = paper();
 const SHADOW = '#2f2a3a';

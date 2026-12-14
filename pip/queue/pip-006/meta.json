@@ -4,17 +4,19 @@
   "status": "ready",
   "series": "Pip & Cloud",
   "episode": 6,
-  "title": "Pip Is Afraid of the Dark 🌙 | Pip & Cloud",
-  "description": "Night falls and the shadows look like monsters… until some tiny glowing friends arrive.\n\nA tiny paper cut-out story with no words — just feelings. Perfect before bedtime.\n\n#shorts #animation #bedtime",
+  "title": "Pip Is Afraid of the Dark 🌙 Bedtime Cartoon | Pip & Cloud",
+  "description": "Night falls and the shadows look like monsters… until some tiny glowing friends arrive.\n\nPip & Cloud are two little friends who solve tiny problems together. No words needed, so every child can follow along.\n\n💛 Lesson: the dark isn't so scary with friends. Perfect before bedtime.\n\n#shorts #kidscartoon #pipandcloud",
   "tags": [
     "pip and cloud",
-    "night light",
-    "fireflies",
-    "bedtime story",
+    "kids cartoon",
+    "cartoon for kids",
+    "animated short",
     "paper animation",
-    "cute animation",
-    "not scary",
-    "short story"
+    "story for kids",
+    "preschool",
+    "bedtime story",
+    "afraid of the dark",
+    "fireflies"
   ],
   "language": "en",
   "categoryId": "1",
@@ -31,8 +33,8 @@
     },
     "cover": {
       "name": "cover.jpg",
-      "sha256": "0625000aa60465ddd26a67dc329caf1da5bc5483db54caa7bfb32d006282b011",
-      "bytes": 114837
+      "sha256": "315beb517d979f34358cab793c703f6f0607af87a38ed4d097dba26b8249654f",
+      "bytes": 96376
     }
   },
   "checks": [

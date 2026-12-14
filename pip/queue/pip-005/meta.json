@@ -4,17 +4,19 @@
   "status": "ready",
   "series": "Pip & Cloud",
   "episode": 5,
-  "title": "Pip vs. the Giant Puddle! 🛶 | Pip & Cloud",
-  "description": "Pip is late for Cloud's party — and a giant puddle is in the way. Time for some paper-folding magic.\n\nA tiny paper cut-out story with no words — just feelings.\n\n#shorts #animation #paperboat",
+  "title": "Pip vs. the Giant Puddle 🛶 | Pip & Cloud",
+  "description": "Pip is on his way to Cloud's party, but a giant puddle is in the way. Time for some paper-folding magic!\n\nPip & Cloud are two little friends who solve tiny problems together. No words needed, so every child can follow along.\n\n💛 Lesson: a creative idea can solve big problems.\n\n#shorts #kidscartoon #pipandcloud",
   "tags": [
     "pip and cloud",
+    "kids cartoon",
+    "cartoon for kids",
+    "animated short",
+    "paper animation",
+    "story for kids",
+    "preschool",
     "paper boat",
     "puddle",
-    "paper animation",
-    "cute animation",
-    "party",
-    "wholesome",
-    "short story"
+    "creativity"
   ],
   "language": "en",
   "categoryId": "1",
@@ -31,8 +33,8 @@
     },
     "cover": {
       "name": "cover.jpg",
-      "sha256": "25f8f40a9c6501c8fb4727e1221ac88b01d2468385282a973212b2c3757be566",
-      "bytes": 165047
+      "sha256": "44db94473676691f60413722d7b114d39a518f3491318aab7fdee52acd4c6523",
+      "bytes": 159383
     }
   },
   "checks": [

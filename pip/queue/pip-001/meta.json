@@ -4,17 +4,19 @@
   "status": "ready",
   "series": "Pip & Cloud",
   "episode": 1,
-  "title": "Pip Needs Wind for His Kite! 🪁 | Pip & Cloud",
-  "description": "Pip has a brand-new kite… and zero wind. Good thing Cloud has big cheeks.\n\nA tiny paper cut-out story with no words — just feelings.\n\n#shorts #animation #kite",
+  "title": "Pip's Kite Won't Fly… Until Cloud Helps! 🪁 | Pip & Cloud",
+  "description": "Pip has a brand-new kite but there's no wind at all. Good thing Cloud has really big cheeks!\n\nPip & Cloud are two little friends who solve tiny problems together. No words needed, so every child can follow along.\n\n💛 Lesson: it's okay to ask a friend for help.\n\n#shorts #kidscartoon #pipandcloud",
   "tags": [
     "pip and cloud",
-    "kite",
+    "kids cartoon",
+    "cartoon for kids",
+    "animated short",
     "paper animation",
-    "cute animation",
+    "story for kids",
+    "preschool",
+    "kite",
     "wind",
-    "wholesome",
-    "friendship",
-    "short story"
+    "asking for help"
   ],
   "language": "en",
   "categoryId": "1",
@@ -31,8 +33,8 @@
     },
     "cover": {
       "name": "cover.jpg",
-      "sha256": "700c11f46414a2861bf90da3ec694416b22500c73b2cdf8cb51808430887e4cb",
-      "bytes": 177671
+      "sha256": "c1e937210b3ea5e2ee14e7c17d56612f240ac8efa2398395d9c56f228f852f92",
+      "bytes": 154182
     }
   },
   "checks": [

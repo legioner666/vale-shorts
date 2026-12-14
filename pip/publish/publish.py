@@ -1,4 +1,15 @@
-"""Pip publisher phase 1: strict read-only channel and queue preflight."""
+"""Pip & Cloud publisher (Claude, 14.12.2026).
+
+Modes:
+  verify   - read-only: token belongs exactly to vars.PIP_YT_CHANNEL_ID
+  dry-run  - read-only: validate every package in pip/queue
+  plan     - read-only: show which slot each ready package would get (no network)
+  pilot    - upload pip-000 (status=test) as PRIVATE without a date; never uploads twice
+  queue    - upload ready packages whose slot is within upload_ahead_days, as PRIVATE + scheduled publishAt
+             (YouTube itself publishes at the slot). Requires settings.approved=true and paused=false.
+  report   - refresh pip/reports/REPORT.md with status and counters
+Safety: Vale's publisher and secrets are untouched; channel guard runs before any write;
+a package is uploaded only if its checksums match; ledger + hidden marker tag prevent duplicates."""
 import argparse
 import hashlib
 import json
@@ -142,28 +153,261 @@ def verify_channel():
                   "Re-authorize and pick the 'Pip & Cloud' channel on the consent screen.")
     raise ValueError(reason)
 
+# ---------------- publishing ----------------
+from datetime import datetime, timedelta, timezone
+import time
+
+LEDGER = PIP / "publish" / "ledger.json"
+REPORT = PIP / "reports" / "REPORT.md"
+
+
+def now():
+    return datetime.now(timezone.utc).replace(microsecond=0)
+
+
+def iso(dt):
+    return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def load_ledger():
+    return load(LEDGER) if LEDGER.exists() else {}
+
+
+def save_ledger(ledger):
+    LEDGER.parent.mkdir(parents=True, exist_ok=True)
+    LEDGER.write_text(json.dumps(ledger, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def slot_times(settings, after):
+    """Next publish slots after `after`. settings.slots = {"weekday": ["22:00"], "weekend": ["14:00"]} (UTC)."""
+    slots = settings.get("slots") or {}
+    wk = slots.get("weekday", ["22:00"])
+    we = slots.get("weekend", ["14:00"])
+    day = after.date()
+    for _ in range(400):
+        for hm in (we if day.weekday() >= 5 else wk):
+            h, m = map(int, hm.split(":"))
+            t = datetime(day.year, day.month, day.day, h, m, tzinfo=timezone.utc)
+            if t > after:
+                yield t
+        day += timedelta(days=1)
+
+
+def ordered_ready(settings):
+    keys = [p.name for p in sorted((PIP / "queue").iterdir()) if p.is_dir()]
+    order = [k for k in settings.get("order", []) if k in keys] + [k for k in keys if k not in settings.get("order", [])]
+    out = []
+    for k in order:
+        folder = PIP / "queue" / k
+        m = load(folder / "meta.json")
+        if m.get("status") == "ready":
+            out.append((k, folder, m))
+    return out
+
+
+def plan(settings, ledger, t=None):
+    """Assign slots to not-yet-scheduled ready packages, after the last scheduled one."""
+    t = t or now()
+    lead = timedelta(minutes=int(settings.get("min_lead_minutes", 90)))
+    start = t + lead
+    if settings.get("startAfter"):
+        start = max(start, datetime.fromisoformat(settings["startAfter"].replace("Z", "+00:00")))
+    taken = [datetime.fromisoformat(e["publishAt"].replace("Z", "+00:00")) for e in ledger.values() if e.get("publishAt")]
+    if taken:
+        start = max(start, max(taken))
+    gen = slot_times(settings, start)
+    out = []
+    for k, folder, m in ordered_ready(settings):
+        e = ledger.get(k, {})
+        if e.get("videoId"):
+            continue
+        out.append((k, folder, m, next(gen)))
+    return out
+
+
+def youtube_client():
+    from google.oauth2.credentials import Credentials
+    from google.auth.transport.requests import Request
+    from googleapiclient.discovery import build
+    creds = Credentials(None, refresh_token=os.environ[SECRETS[2]], client_id=os.environ[SECRETS[0]],
+                        client_secret=os.environ[SECRETS[1]], token_uri="https://oauth2.googleapis.com/token", scopes=SCOPES)
+    creds.refresh(Request())
+    return build("youtube", "v3", credentials=creds, cache_discovery=False)
+
+
+def body_for(m, key, publish_at=None):
+    status = {"privacyStatus": "private", "selfDeclaredMadeForKids": m["madeForKids"] is True,
+              "containsSyntheticMedia": bool(m.get("containsSyntheticMedia", False)),
+              "license": "youtube", "embeddable": True}
+    if publish_at:
+        status["publishAt"] = publish_at
+    return {"snippet": {"title": m["title"], "description": m["description"], "tags": m["tags"] + [key],
+                        "categoryId": m.get("categoryId", "1"), "defaultLanguage": m.get("language", "en")},
+            "status": status}
+
+
+def upload(yt, path, body):
+    from googleapiclient.http import MediaFileUpload
+    from googleapiclient.errors import HttpError
+    media = MediaFileUpload(str(path), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True)
+    req = yt.videos().insert(part="snippet,status", body=body, media_body=media, notifySubscribers=True)
+    resp, tries = None, 0
+    while resp is None:
+        try:
+            st, resp = req.next_chunk()
+            if st:
+                print(f"  {int(st.progress() * 100)}%")
+        except HttpError as e:
+            if e.resp.status in (500, 502, 503, 504) and tries < 6:
+                tries += 1
+                time.sleep(2 ** tries)
+                continue
+            raise ValueError("upload failed: " + _safe_http_error(e))
+    return resp
+
+
+def uploads_playlist(yt):
+    ch = yt.channels().list(part="contentDetails", mine=True).execute()["items"][0]
+    return ch["contentDetails"]["relatedPlaylists"]["uploads"]
+
+
+def find_by_marker(yt, marker):
+    """Crash-safety: find an already uploaded video by its hidden marker tag."""
+    pl = uploads_playlist(yt)
+    ids = [i["contentDetails"]["videoId"] for i in
+           yt.playlistItems().list(part="contentDetails", playlistId=pl, maxResults=50).execute().get("items", [])]
+    if not ids:
+        return None
+    for v in yt.videos().list(part="snippet,status", id=",".join(ids)).execute().get("items", []):
+        if marker in v["snippet"].get("tags", []):
+            return v
+    return None
+
+
+def set_thumbnail_if_ready(yt, key, folder, entry):
+    from googleapiclient.http import MediaFileUpload
+    from googleapiclient.errors import HttpError
+    if entry.get("thumbnail_set") or not entry.get("videoId"):
+        return
+    v = yt.videos().list(part="processingDetails", id=entry["videoId"]).execute().get("items", [])
+    st = v[0].get("processingDetails", {}).get("processingStatus") if v else None
+    if st != "succeeded":
+        print(f"  {key}: processing={st}, thumbnail later")
+        return
+    try:
+        yt.thumbnails().set(videoId=entry["videoId"], media_body=MediaFileUpload(str(folder / "cover.jpg"))).execute()
+        entry["thumbnail_set"] = iso(now())
+        entry.pop("thumbnail_error", None)
+        print(f"  {key}: thumbnail set")
+    except HttpError as e:
+        entry["thumbnail_error"] = _safe_http_error(e)  # e.g. 403 when the channel is not phone-verified
+        print(f"  {key}: thumbnail not set: {entry['thumbnail_error']}")
+
+
+def do_upload(yt, key, folder, m, ledger, publish_at=None):
+    settings = load(PIP / "settings.json")
+    verdict = validate(folder, settings) if publish_at else None
+    if publish_at and not verdict.startswith("READY"):
+        raise ValueError(f"{key}: {verdict}")
+    existing = find_by_marker(yt, key)
+    if existing:
+        print(f"  {key}: already on YouTube as {existing['id']} — recording, not uploading again")
+        ledger[key] = {"videoId": existing["id"], "state": "reconciled", "publishAt": existing["status"].get("publishAt") or publish_at}
+        return ledger[key]
+    resp = upload(yt, folder / "video.mp4", body_for(m, key, publish_at))
+    ledger[key] = {"videoId": resp["id"], "state": "scheduled" if publish_at else "private-test",
+                   "publishAt": publish_at, "uploaded": iso(now())}
+    save_ledger(ledger)  # save after every upload
+    print(f"  {key}: uploaded {resp['id']} " + (f"scheduled {publish_at}" if publish_at else "(private, no date)"))
+    return ledger[key]
+
+
+def write_report(yt, ledger):
+    ids = [e["videoId"] for e in ledger.values() if e.get("videoId")]
+    stats = {}
+    for i in range(0, len(ids), 50):
+        for v in yt.videos().list(part="status,statistics", id=",".join(ids[i:i + 50])).execute().get("items", []):
+            stats[v["id"]] = v
+    lines = ["# Pip & Cloud — report", "", f"Updated: {iso(now())}. Made for Kids videos have no comments and no bell; "
+             "watch Studio → Analytics for retention.", "", "| Key | State | Publish (UTC) | Privacy | Views | Likes | Thumbnail | Link |",
+             "|---|---|---|---|---|---|---|---|"]
+    for k in sorted(ledger):
+        e = ledger[k]
+        v = stats.get(e.get("videoId"), {})
+        st, sc = v.get("status", {}), v.get("statistics", {})
+        thumb = "✓" if e.get("thumbnail_set") else (e.get("thumbnail_error") or "…")
+        lines.append(f"| {k} | {e.get('state')} | {e.get('publishAt') or '–'} | {st.get('privacyStatus', '?')} | "
+                     f"{sc.get('viewCount', '–')} | {sc.get('likeCount', '–')} | {thumb} | https://youtu.be/{e.get('videoId')} |")
+    REPORT.parent.mkdir(parents=True, exist_ok=True)
+    REPORT.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"report: {len(ledger)} item(s)")
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--mode", required=True, choices=["verify", "dry-run"])
+    parser.add_argument("--mode", required=True, choices=["verify", "dry-run", "plan", "pilot", "queue", "report"])
     args = parser.parse_args()
     if args.mode == "verify":
         verify_channel()
         return
     settings = load(PIP / "settings.json")
-    errors = 0
-    for folder in sorted((PIP / "queue").iterdir()):
-        if not folder.is_dir():
-            continue
-        try:
-            if folder.is_symlink():
-                raise ValueError("unsafe folder")
-            print(folder.name, validate(folder, settings))
-        except (ValueError, KeyError, TypeError, OSError) as exc:
-            print(folder.name, "INVALID:", str(exc))
-            errors += 1
-    if errors:
-        raise SystemExit(1)
-    print("Read-only dry-run complete; no upload attempted.")
+    if args.mode == "dry-run":
+        errors = 0
+        for folder in sorted((PIP / "queue").iterdir()):
+            if not folder.is_dir():
+                continue
+            try:
+                if folder.is_symlink():
+                    raise ValueError("unsafe folder")
+                print(folder.name, validate(folder, settings))
+            except (ValueError, KeyError, TypeError, OSError) as exc:
+                print(folder.name, "INVALID:", str(exc))
+                errors += 1
+        if errors:
+            raise SystemExit(1)
+        print("Read-only dry-run complete; no upload attempted.")
+        return
+    ledger = load_ledger()
+    if args.mode == "plan":
+        for k, _, m, t in plan(settings, ledger):
+            print(f"{k}  {iso(t)}  {t.strftime('%a')}  {m['title']}")
+        print("Plan only; nothing uploaded.")
+        return
+    # Усі режими нижче пишуть у YouTube або читають статистику: спершу захист каналу.
+    verify_channel()
+    yt = youtube_client()
+    if args.mode == "pilot":
+        key = settings.get("pilotKey", "pip-000")
+        folder = PIP / "queue" / key
+        m = load(folder / "meta.json")
+        if m.get("status") != "test":
+            raise ValueError(f"pilot package {key} must have status=test")
+        validate(folder, settings)  # checksums, schema
+        if ledger.get(key, {}).get("videoId"):
+            print(f"pilot {key} already uploaded: https://youtu.be/{ledger[key]['videoId']}")
+        else:
+            do_upload(yt, key, folder, m, ledger)
+            print(f"Pilot uploaded as PRIVATE: https://youtu.be/{ledger[key]['videoId']} — check it in YouTube Studio.")
+        save_ledger(ledger)
+        return
+    if args.mode == "queue":
+        if settings.get("approved") is not True or settings.get("paused") is not False:
+            print("Queue is locked: approved must be true and paused false in pip/settings.json. Nothing uploaded.")
+        else:
+            ahead = now() + timedelta(days=int(settings.get("upload_ahead_days", 2)))
+            budget = int(settings.get("max_uploads_per_run", 2))
+            for k, folder, m, t in plan(settings, ledger):
+                if t > ahead or budget <= 0:
+                    break
+                do_upload(yt, k, folder, m, ledger, iso(t))
+                budget -= 1
+        for k, e in ledger.items():
+            folder = PIP / "queue" / k
+            if folder.exists():
+                set_thumbnail_if_ready(yt, k, folder, e)
+        save_ledger(ledger)
+    write_report(yt, ledger)
+
 
 if __name__ == "__main__":
     try:
