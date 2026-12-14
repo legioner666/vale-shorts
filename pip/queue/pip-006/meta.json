@@ -1,0 +1,53 @@
+{
+  "schema": "pip-queue/1",
+  "key": "pip-006",
+  "status": "ready",
+  "series": "Pip & Cloud",
+  "episode": 6,
+  "title": "Pip Is Afraid of the Dark 🌙 | Pip & Cloud",
+  "description": "Night falls and the shadows look like monsters… until some tiny glowing friends arrive.\n\nA tiny paper cut-out story with no words — just feelings. Perfect before bedtime.\n\n#shorts #animation #bedtime",
+  "tags": [
+    "pip and cloud",
+    "night light",
+    "fireflies",
+    "bedtime story",
+    "paper animation",
+    "cute animation",
+    "not scary",
+    "short story"
+  ],
+  "language": "en",
+  "categoryId": "1",
+  "madeForKids": true,
+  "containsSyntheticMedia": false,
+  "publishAfter": null,
+  "files": {
+    "video": {
+      "name": "video.mp4",
+      "sha256": "e8a14a425ada58f94201d3262c710234e9cbd5cfd859dc9cb2f1f3e1c69a44a1",
+      "duration_s": 20.01,
+      "width": 1080,
+      "height": 1920
+    },
+    "cover": {
+      "name": "cover.jpg",
+      "sha256": "0625000aa60465ddd26a67dc329caf1da5bc5483db54caa7bfb32d006282b011",
+      "bytes": 114837
+    }
+  },
+  "checks": [
+    "✓ кодек H.264: h264",
+    "✓ піксельний формат yuv420p: yuv420p",
+    "✓ обмежений діапазон (tv): tv",
+    "✓ розмір 1080×1920: 1080×1920",
+    "✓ 30 fps: 30/1",
+    "✓ є звук AAC: aac",
+    "✓ тривалість: 20.01 с",
+    "✓ декодується без помилок",
+    "✓ усі 600 кадрів цілі (без плиток)",
+    "✓ faststart"
+  ],
+  "producedBy": "claude",
+  "producedAt": "2026-12-14T19:57:52.389Z",
+  "source": "pip/studio (Remotion)"
+}
