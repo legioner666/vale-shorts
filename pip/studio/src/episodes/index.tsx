@@ -7,6 +7,7 @@ import {COVER001, EP001, Ep001Kite} from './Ep001Kite';
 import {COVER002, EP002, Ep002Snowman} from './Ep002Snowman';
 import {COVER003, EP003, Ep003Balloon} from './Ep003Balloon';
 import {COVER004, EP004, Ep004Seed} from './Ep004Seed';
+import {COVER005, EP005, Ep005Puddle} from './Ep005Puddle';
 import {COVER009, EP009, Ep009Shadow} from './Ep009Shadow';
 
 type Ep = {id: string; key: string; duration: number; Comp: React.FC; cover: {frame: number; title: string; sub: string}};
@@ -15,6 +16,7 @@ export const EPISODES: Ep[] = [
   {...EP002, Comp: Ep002Snowman, cover: COVER002},
   {...EP003, Comp: Ep003Balloon, cover: COVER003},
   {...EP004, Comp: Ep004Seed, cover: COVER004},
+  {...EP005, Comp: Ep005Puddle, cover: COVER005},
   {...EP009, Comp: Ep009Shadow, cover: COVER009},
 ];
 
