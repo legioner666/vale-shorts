@@ -64,7 +64,7 @@ git add ../queue/pip-001 && git commit -m "pip: queue pip-001" && git push
 Запуск: Actions → **pip-publish** → Run workflow:
 1. `verify` — ключ належить саме каналу `vars.PIP_YT_CHANNEL_ID`.
 2. `pilot` — тестове PRIVATE-завантаження pip-000 без дати; перевірити в YouTube Studio (Short, звук, «для дітей»).
-3. У `pip/settings.json`: `"approved": true`, `"paused": false` → далі все автоматично (розклад 07:41 і 17:41 UTC).
+3. У `pip/settings.json`: `"approved": true`, `"paused": false` → далі все автоматично (робот запускається 01:41, 07:41, 13:41, 19:41 UTC).
 
 Пауза: `"paused": true`. Журнал: `pip/publish/ledger.json`. Звіт: `pip/reports/REPORT.md`.
 Метадані/обкладинки до завантаження: правити `pip/studio/episodes/pip-NNN.json` → `python3 pip/studio/scripts/refresh-meta.py`.
