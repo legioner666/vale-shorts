@@ -1,6 +1,6 @@
 {
   "approved": true,
-  "paused": true,
+  "paused": false,
   "madeForKids": true,
   "channelName": "Pip & Cloud",
   "productionApproval": "approved_by_owner_2026-12-14",
@@ -29,5 +29,5 @@
   "upload_ahead_days": 2,
   "max_uploads_per_run": 2,
   "min_lead_minutes": 90,
-  "_approved_note": "14.12.2026: owner approved publishing pip-002 and pip-003 now; scheduled queue stays paused until owner says go"
+  "_approved_note": "15.12.2026: owner explicitly approved resuming the existing Pip & Cloud schedule; unpublished draft batches are not added by this change"
 }
