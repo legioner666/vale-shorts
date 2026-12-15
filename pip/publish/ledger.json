@@ -12,5 +12,17 @@
     "publishAt": "2026-12-14T22:01:58Z",
     "uploaded": "2026-12-14T22:01:58Z",
     "thumbnail_error": "HTTP 403 (forbidden)"
+  },
+  "pip-009": {
+    "videoId": "bDhrWyyuW2I",
+    "state": "scheduled",
+    "publishAt": "2026-12-15T22:00:00Z",
+    "uploaded": "2026-12-15T16:39:44Z"
+  },
+  "pip-001": {
+    "videoId": "tG3oDsFDRes",
+    "state": "scheduled",
+    "publishAt": "2026-12-16T22:00:00Z",
+    "uploaded": "2026-12-15T16:39:47Z"
   }
 }
