@@ -17,18 +17,21 @@
     "videoId": "bDhrWyyuW2I",
     "state": "scheduled",
     "publishAt": "2026-12-15T22:00:00Z",
-    "uploaded": "2026-12-15T16:39:44Z"
+    "uploaded": "2026-12-15T16:39:44Z",
+    "thumbnail_error": "HTTP 403 (forbidden)"
   },
   "pip-001": {
     "videoId": "tG3oDsFDRes",
     "state": "scheduled",
     "publishAt": "2026-12-16T22:00:00Z",
-    "uploaded": "2026-12-15T16:39:47Z"
+    "uploaded": "2026-12-15T16:39:47Z",
+    "thumbnail_error": "HTTP 403 (forbidden)"
   },
   "pip-010": {
     "videoId": "KK4gKg6pZZE",
     "state": "scheduled",
     "publishAt": "2026-12-17T22:00:00Z",
-    "uploaded": "2026-12-15T23:42:21Z"
+    "uploaded": "2026-12-15T23:42:21Z",
+    "thumbnail_error": "HTTP 403 (forbidden)"
   }
 }
