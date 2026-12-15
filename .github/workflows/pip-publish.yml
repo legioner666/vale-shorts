@@ -36,7 +36,11 @@ jobs:
     env:
       MODE: ${{ github.event_name == 'schedule' && 'queue' || inputs.mode }}
     steps:
+      # Свіжий main на момент старту (а не коміт на момент запуску): запуски йдуть по черзі,
+      # тож журнал попереднього запуску вже тут і rebase не конфліктує.
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -63,5 +67,16 @@ jobs:
           git add pip/publish/ledger.json pip/reports/REPORT.md 2>/dev/null || true
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "pip: $MODE $(date -u +%F)"
-          for i in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 5; done
+          for i in 1 2 3; do
+            if git pull --rebase origin main; then git push && exit 0
+            elif [ "$(git diff --name-only --diff-filter=U)" = "pip/reports/REPORT.md" ]; then
+              # конфлікт лише у звіті: беремо свіжий звіт цього запуску (у rebase «theirs» = наш коміт)
+              git checkout --theirs pip/reports/REPORT.md && git add pip/reports/REPORT.md \
+                && GIT_EDITOR=true git rebase --continue && git push && exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          echo "::error::ledger not saved — copy it from below into pip/publish/ledger.json"
+          git show HEAD:pip/publish/ledger.json || cat pip/publish/ledger.json
           exit 1
