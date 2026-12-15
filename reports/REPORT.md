@@ -1,30 +1,30 @@
 # FulFilms  — daily report
-Updated: 2026-12-14 09:01 UTC. Data API counters are near-real-time; retention and engaged views are only in YouTube Studio → Analytics.
+Updated: 2026-12-15 02:09 UTC. Data API counters are near-real-time; retention and engaged views are only in YouTube Studio → Analytics.
 
-**Subscribers:** 42  ·  **Channel views:** 12178  ·  **Videos:** 28
+**Subscribers:** 44  ·  **Channel views:** 12775  ·  **Videos:** 29
 
 | Part | Status | Publish (UTC) | Views | Likes | Comments | Link |
 |---|---|---|---|---|---|---|
-| ep01 | public | 2026-11-22 09:44 | 190 | 4 | 0 | https://youtu.be/7wU8s2y2v8Y |
-| ep02 | public | 2026-11-23 18:00 | 3484 | 7 | 0 | https://youtu.be/xnQj9BYZLUs |
-| ep03 | public | 2026-11-24 22:00 | 130 | 1 | 0 | https://youtu.be/I165W9RALoE |
-| ep04 | public | 2026-11-25 18:00 | 125 | 2 | 0 | https://youtu.be/dAmHEVzQtKw |
-| ep05 | public | 2026-11-26 22:00 | 159 | 3 | 0 | https://youtu.be/JULLCoCVhOI |
-| ep06 | public | 2026-11-27 18:00 | 235 | 3 | 0 | https://youtu.be/3Kmxqm-ta2g |
-| ep07 | public | 2026-11-28 22:00 | 314 | 3 | 0 | https://youtu.be/foQglkSCimU |
-| ep08 | public | 2026-11-29 18:00 | 1983 | 10 | 0 | https://youtu.be/EomJveVqVJo |
-| ep09 | public | 2026-11-30 22:00 | 758 | 3 | 0 | https://youtu.be/SHMyPrMn5-4 |
+| ep01 | public | 2026-11-22 09:44 | 194 | 4 | 0 | https://youtu.be/7wU8s2y2v8Y |
+| ep02 | public | 2026-11-23 18:00 | 3717 | 8 | 0 | https://youtu.be/xnQj9BYZLUs |
+| ep03 | public | 2026-11-24 22:00 | 137 | 1 | 0 | https://youtu.be/I165W9RALoE |
+| ep04 | public | 2026-11-25 18:00 | 129 | 2 | 0 | https://youtu.be/dAmHEVzQtKw |
+| ep05 | public | 2026-11-26 22:00 | 164 | 3 | 0 | https://youtu.be/JULLCoCVhOI |
+| ep06 | public | 2026-11-27 18:00 | 238 | 3 | 0 | https://youtu.be/3Kmxqm-ta2g |
+| ep07 | public | 2026-11-28 22:00 | 322 | 3 | 0 | https://youtu.be/foQglkSCimU |
+| ep08 | public | 2026-11-29 18:00 | 2011 | 10 | 0 | https://youtu.be/EomJveVqVJo |
+| ep09 | public | 2026-11-30 22:00 | 787 | 4 | 0 | https://youtu.be/SHMyPrMn5-4 |
 | ep10 | public | 2026-12-01 18:00 | 432 | 4 | 0 | https://youtu.be/1IxULwyjX-s |
-| ep11 | public | 2026-12-02 22:00 | 708 | 6 | 0 | https://youtu.be/kgdxPqpT6nI |
-| ep12 | public | 2026-12-03 18:00 | 675 | 5 | 0 | https://youtu.be/UCPrsAsFZe0 |
-| ep13 | public | 2026-12-04 22:00 | 527 | 2 | 0 | https://youtu.be/QsycuolX-w8 |
-| ep14 | public | 2026-12-05 18:00 | 200 | 2 | 0 | https://youtu.be/tYyWemzfeM4 |
-| ep15 | public | 2026-12-06 22:00 | 403 | 4 | 2 | https://youtu.be/aLUcLuSzq-8 |
-| ep16 | public | 2026-12-07 18:00 | 285 | 2 | 0 | https://youtu.be/XXr4wPMlqvk |
-| ep17 | public | 2026-12-08 22:00 | 225 | 1 | 0 | https://youtu.be/fU1MtMTllUI |
-| ep18 | public | 2026-12-09 18:00 | 250 | 0 | 0 | https://youtu.be/1qr46hl1sJ0 |
-| ep19 | public | 2026-12-10 22:00 | 153 | 1 | 0 | https://youtu.be/muWaX50G-wY |
-| movie | public | 2026-12-11 18:00 | 33 | 0 | 0 | https://youtu.be/NJsW5vLLb-k |
+| ep11 | public | 2026-12-02 22:00 | 752 | 6 | 0 | https://youtu.be/kgdxPqpT6nI |
+| ep12 | public | 2026-12-03 18:00 | 712 | 5 | 0 | https://youtu.be/UCPrsAsFZe0 |
+| ep13 | public | 2026-12-04 22:00 | 554 | 2 | 0 | https://youtu.be/QsycuolX-w8 |
+| ep14 | public | 2026-12-05 18:00 | 235 | 2 | 0 | https://youtu.be/tYyWemzfeM4 |
+| ep15 | public | 2026-12-06 22:00 | 428 | 4 | 2 | https://youtu.be/aLUcLuSzq-8 |
+| ep16 | public | 2026-12-07 18:00 | 304 | 2 | 0 | https://youtu.be/XXr4wPMlqvk |
+| ep17 | public | 2026-12-08 22:00 | 246 | 1 | 0 | https://youtu.be/fU1MtMTllUI |
+| ep18 | public | 2026-12-09 18:00 | 279 | 0 | 0 | https://youtu.be/1qr46hl1sJ0 |
+| ep19 | public | 2026-12-10 22:00 | 178 | 1 | 0 | https://youtu.be/muWaX50G-wY |
+| movie | public | 2026-12-11 18:00 | 57 | 0 | 0 | https://youtu.be/NJsW5vLLb-k |
 
-**Top 3 by views:** ep02 (3484), ep08 (1983), ep09 (758)
+**Top 3 by views:** ep02 (3717), ep08 (2011), ep09 (787)
 _Compare parts of the same age only; early parts have had more time._
