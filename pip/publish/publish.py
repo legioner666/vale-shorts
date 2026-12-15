@@ -216,14 +216,17 @@ def plan(settings, ledger, t=None):
     taken = [datetime.fromisoformat(e["publishAt"].replace("Z", "+00:00")) for e in ledger.values() if e.get("publishAt")]
     if taken:
         start = max(start, max(taken))
-    gen = slot_times(settings, start)
-    out = []
-    for k, folder, m in ordered_ready(settings):
-        e = ledger.get(k, {})
-        if e.get("videoId"):
-            continue
-        out.append((k, folder, m, next(gen)))
-    return out
+    # Закріплені дати (meta.publishAfter, напр. Різдво) — точно в свій час; звичайні серії ці дні оминають.
+    pending = [(k, f, m) for k, f, m in ordered_ready(settings) if not ledger.get(k, {}).get("videoId")]
+    pinned = []
+    for k, f, m in pending:
+        if m.get("publishAfter"):
+            pt = datetime.fromisoformat(m["publishAfter"].replace("Z", "+00:00"))
+            pinned.append((k, f, m, max(pt, t + lead)))
+    pinned_days = {p[3].date() for p in pinned}
+    gen = (x for x in slot_times(settings, start) if x.date() not in pinned_days)
+    out = [(k, f, m, next(gen)) for k, f, m in pending if not m.get("publishAfter")]
+    return sorted(out + pinned, key=lambda x: x[3])
 
 
 def youtube_client():
@@ -416,8 +419,10 @@ def main():
             ahead = now() + timedelta(days=int(settings.get("upload_ahead_days", 2)))
             budget = int(settings.get("max_uploads_per_run", 2))
             for k, folder, m, t in plan(settings, ledger):
-                if t > ahead or budget <= 0:
+                if budget <= 0:
                     break
+                if t > ahead:
+                    continue
                 do_upload(yt, k, folder, m, ledger, iso(t))
                 budget -= 1
         for k, e in ledger.items():
