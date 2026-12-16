@@ -1,0 +1,55 @@
+{
+  "schema": "pip-queue/1",
+  "key": "pip-027",
+  "status": "ready",
+  "series": "Pip & Cloud",
+  "episode": 27,
+  "title": "Cloud Tries On Glasses 👓 | Pip & Cloud",
+  "description": "Cloud puts on paper glasses and everything looks funny: a tiny sun and a giant Pip! Pip finds a better job for each lens.\n\nPip & Cloud are two little friends who solve tiny problems together. No words needed, so every child can follow along. Great for snack time, car rides or before nap time.\n\n💛 Lesson: everything has its own right place.\n\n#shorts #kidscartoon #pipandcloud",
+  "tags": [
+    "pip and cloud",
+    "kids cartoon",
+    "cartoons for toddlers",
+    "cartoon for kids",
+    "animated short",
+    "paper animation",
+    "preschool",
+    "glasses",
+    "magnifying glass",
+    "ladybug"
+  ],
+  "language": "en",
+  "categoryId": "1",
+  "madeForKids": true,
+  "containsSyntheticMedia": false,
+  "publishAfter": null,
+  "files": {
+    "video": {
+      "name": "video.mp4",
+      "sha256": "052bcc60df3d2dc67582c353a7a1931a9e94a727a559c55bfad2728e11971b5c",
+      "duration_s": 20.01,
+      "width": 1080,
+      "height": 1920
+    },
+    "cover": {
+      "name": "cover.jpg",
+      "sha256": "b548f8502ba603b471ef43990db5157838fb6c27654e2f44e757c1f6fdfb8b56",
+      "bytes": 116332
+    }
+  },
+  "checks": [
+    "✓ кодек H.264: h264",
+    "✓ піксельний формат yuv420p: yuv420p",
+    "✓ обмежений діапазон (tv): tv",
+    "✓ розмір 1080×1920: 1080×1920",
+    "✓ 30 fps: 30/1",
+    "✓ є звук AAC: aac",
+    "✓ тривалість: 20.01 с",
+    "✓ декодується без помилок",
+    "✓ усі 600 кадрів цілі (без плиток)",
+    "✓ faststart"
+  ],
+  "producedBy": "claude",
+  "producedAt": "2026-12-16T19:31:18.733Z",
+  "source": "pip/studio (Remotion)"
+}

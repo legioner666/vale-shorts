@@ -1,0 +1,55 @@
+{
+  "schema": "pip-queue/1",
+  "key": "pip-023",
+  "status": "ready",
+  "series": "Pip & Cloud",
+  "episode": 23,
+  "title": "Who Left Footprints in the Snow? 🐾 | Pip & Cloud",
+  "description": "Little footprints appear in the snow, pointing at Pip, and they keep running away. Who is making them?\n\nPip & Cloud are two little friends who solve tiny problems together. No words needed, so every child can follow along. Great for snack time, car rides or before nap time.\n\n💛 Lesson: a kind hello helps shy friends feel welcome.\n\n#shorts #kidscartoon #pipandcloud",
+  "tags": [
+    "pip and cloud",
+    "kids cartoon",
+    "cartoons for toddlers",
+    "cartoon for kids",
+    "animated short",
+    "paper animation",
+    "preschool",
+    "footprints",
+    "winter cartoon",
+    "bunny cartoon"
+  ],
+  "language": "en",
+  "categoryId": "1",
+  "madeForKids": true,
+  "containsSyntheticMedia": false,
+  "publishAfter": null,
+  "files": {
+    "video": {
+      "name": "video.mp4",
+      "sha256": "4d669d754f33d9ca25cbf34a01365ac18c73f9c40c77c1eccb5e7701eb9e0dfe",
+      "duration_s": 20.01,
+      "width": 1080,
+      "height": 1920
+    },
+    "cover": {
+      "name": "cover.jpg",
+      "sha256": "6cc20efa8dee57e9064691fbd152617ee9c71f0ea8c5d2dbf162014eb4d233ba",
+      "bytes": 186156
+    }
+  },
+  "checks": [
+    "✓ кодек H.264: h264",
+    "✓ піксельний формат yuv420p: yuv420p",
+    "✓ обмежений діапазон (tv): tv",
+    "✓ розмір 1080×1920: 1080×1920",
+    "✓ 30 fps: 30/1",
+    "✓ є звук AAC: aac",
+    "✓ тривалість: 20.01 с",
+    "✓ декодується без помилок",
+    "✓ усі 600 кадрів цілі (без плиток)",
+    "✓ faststart"
+  ],
+  "producedBy": "claude",
+  "producedAt": "2026-12-16T19:30:30.092Z",
+  "source": "pip/studio (Remotion)"
+}
