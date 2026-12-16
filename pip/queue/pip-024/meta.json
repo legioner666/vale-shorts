@@ -1,0 +1,55 @@
+{
+  "schema": "pip-queue/1",
+  "key": "pip-024",
+  "status": "ready",
+  "series": "Pip & Cloud",
+  "episode": 24,
+  "title": "Pip's Star Sticker Ran Away! ⭐ | Pip & Cloud",
+  "description": "A star sticker jumps out of Pip's album and runs across the table. Pip can't catch it… but he has a better idea.\n\nPip & Cloud are two little friends who solve tiny problems together. No words needed, so every child can follow along. Great for snack time, car rides or before nap time.\n\n💛 Lesson: when plans change, make something new.\n\n#shorts #kidscartoon #pipandcloud",
+  "tags": [
+    "pip and cloud",
+    "kids cartoon",
+    "cartoons for toddlers",
+    "cartoon for kids",
+    "animated short",
+    "paper animation",
+    "preschool",
+    "stickers",
+    "stars",
+    "constellation"
+  ],
+  "language": "en",
+  "categoryId": "1",
+  "madeForKids": true,
+  "containsSyntheticMedia": false,
+  "publishAfter": null,
+  "files": {
+    "video": {
+      "name": "video.mp4",
+      "sha256": "016f1ad3e92dc1feb3d91e98ae94406c1611c5f2d52efe344df42dbc68502b28",
+      "duration_s": 20.01,
+      "width": 1080,
+      "height": 1920
+    },
+    "cover": {
+      "name": "cover.jpg",
+      "sha256": "3cccb78370cc2c87f2b0361a839497dfe82ece3cefb01911f46bffb401853a01",
+      "bytes": 196488
+    }
+  },
+  "checks": [
+    "✓ кодек H.264: h264",
+    "✓ піксельний формат yuv420p: yuv420p",
+    "✓ обмежений діапазон (tv): tv",
+    "✓ розмір 1080×1920: 1080×1920",
+    "✓ 30 fps: 30/1",
+    "✓ є звук AAC: aac",
+    "✓ тривалість: 20.01 с",
+    "✓ декодується без помилок",
+    "✓ усі 600 кадрів цілі (без плиток)",
+    "✓ faststart"
+  ],
+  "producedBy": "claude",
+  "producedAt": "2026-12-16T19:30:42.275Z",
+  "source": "pip/studio (Remotion)"
+}

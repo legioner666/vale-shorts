@@ -1,0 +1,55 @@
+{
+  "schema": "pip-queue/1",
+  "key": "pip-025",
+  "status": "ready",
+  "series": "Pip & Cloud",
+  "episode": 25,
+  "title": "A Tiny Door in a Mitten 🧤 | Pip & Cloud",
+  "description": "There is a tiny door in a mitten, and the wind keeps closing it. Pip and Cloud help their little neighbor.\n\nPip & Cloud are two little friends who solve tiny problems together. No words needed, so every child can follow along. Great for snack time, car rides or before nap time.\n\n💛 Lesson: small helpers can fix big problems.\n\n#shorts #kidscartoon #pipandcloud",
+  "tags": [
+    "pip and cloud",
+    "kids cartoon",
+    "cartoons for toddlers",
+    "cartoon for kids",
+    "animated short",
+    "paper animation",
+    "preschool",
+    "mitten",
+    "mouse",
+    "winter cartoon"
+  ],
+  "language": "en",
+  "categoryId": "1",
+  "madeForKids": true,
+  "containsSyntheticMedia": false,
+  "publishAfter": null,
+  "files": {
+    "video": {
+      "name": "video.mp4",
+      "sha256": "90fc58b55c20db82a4ebd3e8b1c8d1d72f3f26f4fb156cb414927b440c57adae",
+      "duration_s": 20.01,
+      "width": 1080,
+      "height": 1920
+    },
+    "cover": {
+      "name": "cover.jpg",
+      "sha256": "8c4b44da1914e5014a3c5186fc40ed2f1ea93004f01b3340ce0c23a8381b568a",
+      "bytes": 199167
+    }
+  },
+  "checks": [
+    "✓ кодек H.264: h264",
+    "✓ піксельний формат yuv420p: yuv420p",
+    "✓ обмежений діапазон (tv): tv",
+    "✓ розмір 1080×1920: 1080×1920",
+    "✓ 30 fps: 30/1",
+    "✓ є звук AAC: aac",
+    "✓ тривалість: 20.01 с",
+    "✓ декодується без помилок",
+    "✓ усі 600 кадрів цілі (без плиток)",
+    "✓ faststart"
+  ],
+  "producedBy": "claude",
+  "producedAt": "2026-12-16T19:30:53.972Z",
+  "source": "pip/studio (Remotion)"
+}

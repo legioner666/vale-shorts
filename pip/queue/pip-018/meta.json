@@ -1,0 +1,57 @@
+{
+  "schema": "pip-queue/1",
+  "key": "pip-018",
+  "status": "ready",
+  "series": "Pip & Cloud",
+  "episode": 18,
+  "title": "Cloud Can't Fall Asleep 🌙 Bedtime Cartoon | Pip & Cloud",
+  "description": "It's bedtime, but Cloud keeps tossing and turning. Even counting sheep doesn't help! Pip plays a gentle lullaby, and the fireflies come to help.\n\nPip & Cloud are two little friends who solve tiny problems together. No words needed, so every child can follow along. Great for snack time, car rides or before nap time.\n\n💛 Lesson: a calm song and a good friend help us rest.\n\n#shorts #kidscartoon #pipandcloud",
+  "tags": [
+    "pip and cloud",
+    "kids cartoon",
+    "cartoons for toddlers",
+    "cartoon for kids",
+    "animated short",
+    "paper animation",
+    "preschool",
+    "bedtime cartoon",
+    "lullaby",
+    "counting sheep",
+    "sleepy",
+    "fireflies"
+  ],
+  "language": "en",
+  "categoryId": "1",
+  "madeForKids": true,
+  "containsSyntheticMedia": false,
+  "publishAfter": null,
+  "files": {
+    "video": {
+      "name": "video.mp4",
+      "sha256": "27df695004ff9a90d38eedb1d1d09fbbd77c6ecfc4e9c3b66897ec35e24e48c8",
+      "duration_s": 20.01,
+      "width": 1080,
+      "height": 1920
+    },
+    "cover": {
+      "name": "cover.jpg",
+      "sha256": "cfb1fbdeb86f82713b522bf7db93918749ef5dd7175ee0d4aeea9878bd8d8e8a",
+      "bytes": 120911
+    }
+  },
+  "checks": [
+    "✓ кодек H.264: h264",
+    "✓ піксельний формат yuv420p: yuv420p",
+    "✓ обмежений діапазон (tv): tv",
+    "✓ розмір 1080×1920: 1080×1920",
+    "✓ 30 fps: 30/1",
+    "✓ є звук AAC: aac",
+    "✓ тривалість: 20.01 с",
+    "✓ декодується без помилок",
+    "✓ усі 600 кадрів цілі (без плиток)",
+    "✓ faststart"
+  ],
+  "producedBy": "claude",
+  "producedAt": "2026-12-16T19:29:26.565Z",
+  "source": "pip/studio (Remotion)"
+}

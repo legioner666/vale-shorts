@@ -15,6 +15,19 @@ import {COVER009, EP009, Ep009Shadow} from './Ep009Shadow';
 import {COVER010, EP010, Ep010Tree} from './Ep010Tree';
 import {COVER011, EP011, Ep011Star} from './Ep011Star';
 import {COVER012, EP012, Ep012Sled} from './Ep012Sled';
+import {COVER013, EP013, Ep013Fireworks} from './Ep013Fireworks';
+import {COVER016, EP016, Ep016Sneeze} from './Ep016Sneeze';
+import {COVER017, EP017, Ep017Bubble} from './Ep017Bubble';
+import {COVER018, EP018, Ep018Sleep} from './Ep018Sleep';
+import {COVER019, EP019, Ep019Ice} from './Ep019Ice';
+import {COVER020, EP020, Ep020Birthday} from './Ep020Birthday';
+import {COVER021, EP021, Ep021PuddleZipper} from './Ep021PuddleZipper';
+import {COVER022, EP022, Ep022HiccupDrum} from './Ep022HiccupDrum';
+import {COVER023, EP023, Ep023BackwardFootprints} from './Ep023BackwardFootprints';
+import {COVER024, EP024, Ep024Sticker} from './Ep024Sticker';
+import {COVER025, EP025, Ep025Mitten} from './Ep025Mitten';
+import {COVER026, EP026, Ep026Stamp} from './Ep026Stamp';
+import {COVER027, EP027, Ep027Glasses} from './Ep027Glasses';
 
 type Ep = {id: string; key: string; duration: number; Comp: React.FC; cover: {frame: number; title: string; sub: string}};
 export const EPISODES: Ep[] = [
@@ -30,6 +43,19 @@ export const EPISODES: Ep[] = [
   {...EP010, Comp: Ep010Tree, cover: COVER010},
   {...EP011, Comp: Ep011Star, cover: COVER011},
   {...EP012, Comp: Ep012Sled, cover: COVER012},
+  {...EP013, Comp: Ep013Fireworks, cover: COVER013},
+  {...EP016, Comp: Ep016Sneeze, cover: COVER016},
+  {...EP017, Comp: Ep017Bubble, cover: COVER017},
+  {...EP018, Comp: Ep018Sleep, cover: COVER018},
+  {...EP019, Comp: Ep019Ice, cover: COVER019},
+  {...EP020, Comp: Ep020Birthday, cover: COVER020},
+  {...EP021, Comp: Ep021PuddleZipper, cover: COVER021},
+  {...EP022, Comp: Ep022HiccupDrum, cover: COVER022},
+  {...EP023, Comp: Ep023BackwardFootprints, cover: COVER023},
+  {...EP024, Comp: Ep024Sticker, cover: COVER024},
+  {...EP025, Comp: Ep025Mitten, cover: COVER025},
+  {...EP026, Comp: Ep026Stamp, cover: COVER026},
+  {...EP027, Comp: Ep027Glasses, cover: COVER027},
 ];
 
 // Обкладинка — окрема композиція тієї ж довжини; кадр задається при рендері (--frame).
