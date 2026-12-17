@@ -45,6 +45,7 @@
     "videoId": "9VMluA21ukY",
     "state": "scheduled",
     "publishAt": "2026-12-19T14:00:00Z",
-    "uploaded": "2026-12-17T14:38:30Z"
+    "uploaded": "2026-12-17T14:38:30Z",
+    "thumbnail_error": "HTTP 403 (forbidden)"
   }
 }
