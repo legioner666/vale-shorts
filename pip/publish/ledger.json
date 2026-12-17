@@ -33,5 +33,11 @@
     "publishAt": "2026-12-17T22:00:00Z",
     "uploaded": "2026-12-15T23:42:21Z",
     "thumbnail_error": "HTTP 403 (forbidden)"
+  },
+  "pip-007": {
+    "videoId": "8lYWtY84bnU",
+    "state": "scheduled",
+    "publishAt": "2026-12-18T22:00:00Z",
+    "uploaded": "2026-12-17T01:04:19Z"
   }
 }
