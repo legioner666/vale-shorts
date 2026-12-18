@@ -1,0 +1,50 @@
+{
+  "schema": "pip-queue/1",
+  "key": "pip-038",
+  "status": "ready",
+  "series": "Pip & Cloud",
+  "episode": 38,
+  "title": "The Crooked Cracker | Pip & Cloud",
+  "description": "A cracker breaks into uneven pieces. How can Pip and Cloud share it?\n\n💛 Lesson: sharing takes a little care.\n\n#shorts #kidscartoon #pipandcloud",
+  "tags": [
+    "pip and cloud",
+    "kids cartoon",
+    "animated short",
+    "preschool",
+    "the crooked cracker",
+    "paper crafts"
+  ],
+  "language": "en",
+  "categoryId": "1",
+  "madeForKids": true,
+  "containsSyntheticMedia": false,
+  "publishAfter": null,
+  "files": {
+    "video": {
+      "name": "video.mp4",
+      "sha256": "5a6ceb13491926c866b675cb435b6fca63c2fdecd662a6a186a5633cd06a66d4",
+      "duration_s": 20.01,
+      "width": 1080,
+      "height": 1920
+    },
+    "cover": {
+      "name": "cover.jpg",
+      "sha256": "38e639cc0ca0c646537cc1ecd7ff2a536f9819a9a45b2966469602bbda77e0af",
+      "bytes": 167182
+    }
+  },
+  "checks": [
+    "✓ кодек H.264: h264",
+    "✓ піксельний формат yuv420p: yuv420p",
+    "✓ обмежений діапазон (tv): tv",
+    "✓ розмір 1080×1920: 1080×1920",
+    "✓ 30 fps: 30/1",
+    "✓ є звук AAC: aac",
+    "✓ тривалість: 20.01 с",
+    "✓ декодується без помилок",
+    "✓ усі 600 кадрів цілі (без плиток)",
+    "✓ faststart"
+  ],
+  "producedBy": "claude",
+  "source": "draft-2026-12-18-crooked-cracker"
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "pip-queue/1",
+  "key": "pip-035",
+  "status": "ready",
+  "series": "Pip & Cloud",
+  "episode": 35,
+  "title": "Pip Paints Himself In | Pip & Cloud",
+  "description": "Pip has painted the floor all around him. Can a trail of footprints show him the way out?\n\n💛 Lesson: a mistake can become a new idea.\n\n#shorts #kidscartoon #pipandcloud",
+  "tags": [
+    "pip and cloud",
+    "kids cartoon",
+    "animated short",
+    "preschool",
+    "pip paints himself in",
+    "paper crafts"
+  ],
+  "language": "en",
+  "categoryId": "1",
+  "madeForKids": true,
+  "containsSyntheticMedia": false,
+  "publishAfter": null,
+  "files": {
+    "video": {
+      "name": "video.mp4",
+      "sha256": "bf4e0d60d0f80338d13288646c6ca5fc701845df7621eb4c7738be7e6e384571",
+      "duration_s": 20.01,
+      "width": 1080,
+      "height": 1920
+    },
+    "cover": {
+      "name": "cover.jpg",
+      "sha256": "efb78e687272097c78964818818065514f742dfc952725a0f6e424793f9f5f85",
+      "bytes": 193812
+    }
+  },
+  "checks": [
+    "✓ кодек H.264: h264",
+    "✓ піксельний формат yuv420p: yuv420p",
+    "✓ обмежений діапазон (tv): tv",
+    "✓ розмір 1080×1920: 1080×1920",
+    "✓ 30 fps: 30/1",
+    "✓ є звук AAC: aac",
+    "✓ тривалість: 20.01 с",
+    "✓ декодується без помилок",
+    "✓ усі 600 кадрів цілі (без плиток)",
+    "✓ faststart"
+  ],
+  "producedBy": "claude",
+  "source": "draft-2026-12-17-pip-paints-himself-in"
+}

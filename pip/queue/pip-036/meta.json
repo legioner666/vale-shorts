@@ -1,0 +1,50 @@
+{
+  "schema": "pip-queue/1",
+  "key": "pip-036",
+  "status": "ready",
+  "series": "Pip & Cloud",
+  "episode": 36,
+  "title": "Pip's Confetti Sleeve | Pip & Cloud",
+  "description": "Where did all that confetti come from? Pip finds a surprise hiding in his sleeve.\n\n💛 Lesson: little surprises can bring friends together.\n\n#shorts #kidscartoon #pipandcloud",
+  "tags": [
+    "pip and cloud",
+    "kids cartoon",
+    "animated short",
+    "preschool",
+    "pip's confetti sleeve",
+    "paper crafts"
+  ],
+  "language": "en",
+  "categoryId": "1",
+  "madeForKids": true,
+  "containsSyntheticMedia": false,
+  "publishAfter": null,
+  "files": {
+    "video": {
+      "name": "video.mp4",
+      "sha256": "0617b96c0643bdfa4146e5c121bb405c9b9716db1a2f189de3a93b22025446bc",
+      "duration_s": 20.01,
+      "width": 1080,
+      "height": 1920
+    },
+    "cover": {
+      "name": "cover.jpg",
+      "sha256": "aab480f288f943c657ab8fe8c3c55ac8512453b4af78bc0615fdbdf508bf6746",
+      "bytes": 168425
+    }
+  },
+  "checks": [
+    "✓ кодек H.264: h264",
+    "✓ піксельний формат yuv420p: yuv420p",
+    "✓ обмежений діапазон (tv): tv",
+    "✓ розмір 1080×1920: 1080×1920",
+    "✓ 30 fps: 30/1",
+    "✓ є звук AAC: aac",
+    "✓ тривалість: 20.01 с",
+    "✓ декодується без помилок",
+    "✓ усі 600 кадрів цілі (без плиток)",
+    "✓ faststart"
+  ],
+  "producedBy": "claude",
+  "source": "draft-2026-12-18-confetti-sleeve"
+}

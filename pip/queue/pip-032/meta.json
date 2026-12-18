@@ -1,0 +1,50 @@
+{
+  "schema": "pip-queue/1",
+  "key": "pip-032",
+  "status": "ready",
+  "series": "Pip & Cloud",
+  "episode": 32,
+  "title": "The Upside-Down Map | Pip & Cloud",
+  "description": "Pip follows the map, but nothing looks right. What happens when Cloud turns it around?\n\n💛 Lesson: look at a problem from another angle.\n\n#shorts #kidscartoon #pipandcloud",
+  "tags": [
+    "pip and cloud",
+    "kids cartoon",
+    "animated short",
+    "preschool",
+    "the upside-down map",
+    "paper crafts"
+  ],
+  "language": "en",
+  "categoryId": "1",
+  "madeForKids": true,
+  "containsSyntheticMedia": false,
+  "publishAfter": null,
+  "files": {
+    "video": {
+      "name": "video.mp4",
+      "sha256": "9250703422f06d4106a166363d4a7c64c5ef94f5ab719afc0eb6d28848e380c5",
+      "duration_s": 20.01,
+      "width": 1080,
+      "height": 1920
+    },
+    "cover": {
+      "name": "cover.jpg",
+      "sha256": "588ee6dd630ba57fd4ef7d6287e8a6c9a27c8395693db4f12bac6e4765a143f7",
+      "bytes": 175405
+    }
+  },
+  "checks": [
+    "✓ кодек H.264: h264",
+    "✓ піксельний формат yuv420p: yuv420p",
+    "✓ обмежений діапазон (tv): tv",
+    "✓ розмір 1080×1920: 1080×1920",
+    "✓ 30 fps: 30/1",
+    "✓ є звук AAC: aac",
+    "✓ тривалість: 20.01 с",
+    "✓ декодується без помилок",
+    "✓ усі 600 кадрів цілі (без плиток)",
+    "✓ faststart"
+  ],
+  "producedBy": "claude",
+  "source": "draft-2026-12-17-upside-down-map"
+}
