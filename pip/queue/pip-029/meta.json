@@ -1,0 +1,50 @@
+{
+  "schema": "pip-queue/1",
+  "key": "pip-029",
+  "status": "ready",
+  "series": "Pip & Cloud",
+  "episode": 29,
+  "title": "The Tangled Scarf | Pip & Cloud",
+  "description": "Pip pulls one end of a long scarf. Why does the knot get bigger?\n\n💛 Lesson: slow down and try one loop at a time.\n\n#shorts #kidscartoon #pipandcloud",
+  "tags": [
+    "pip and cloud",
+    "kids cartoon",
+    "animated short",
+    "preschool",
+    "the tangled scarf",
+    "paper crafts"
+  ],
+  "language": "en",
+  "categoryId": "1",
+  "madeForKids": true,
+  "containsSyntheticMedia": false,
+  "publishAfter": null,
+  "files": {
+    "video": {
+      "name": "video.mp4",
+      "sha256": "b9e93758fd3479c4227405eb6137ae8c0c18bfc991dfeea7aeb91cc7ba80000d",
+      "duration_s": 20.01,
+      "width": 1080,
+      "height": 1920
+    },
+    "cover": {
+      "name": "cover.jpg",
+      "sha256": "e3d3b96ffc09487c1ee63c1105519b8eaaa0fff15cb809a6b75cb86d650a4c42",
+      "bytes": 194389
+    }
+  },
+  "checks": [
+    "✓ кодек H.264: h264",
+    "✓ піксельний формат yuv420p: yuv420p",
+    "✓ обмежений діапазон (tv): tv",
+    "✓ розмір 1080×1920: 1080×1920",
+    "✓ 30 fps: 30/1",
+    "✓ є звук AAC: aac",
+    "✓ тривалість: 20.01 с",
+    "✓ декодується без помилок",
+    "✓ усі 600 кадрів цілі (без плиток)",
+    "✓ faststart"
+  ],
+  "producedBy": "claude",
+  "source": "draft-2026-12-16-tangled-scarf"
+}
