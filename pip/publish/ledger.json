@@ -52,6 +52,7 @@
     "videoId": "N2KARlzk9Mo",
     "state": "scheduled",
     "publishAt": "2026-12-20T14:00:00Z",
-    "uploaded": "2026-12-18T14:22:14Z"
+    "uploaded": "2026-12-18T14:22:14Z",
+    "thumbnail_error": "HTTP 403 (forbidden)"
   }
 }
