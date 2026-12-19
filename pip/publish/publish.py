@@ -5,7 +5,6 @@ Modes:
   dry-run  - read-only: validate every package in pip/queue
   plan     - read-only: show which slot each ready package would get (no network)
   pilot    - upload pip-000 (status=test) as PRIVATE without a date; never uploads twice
-  now      - publish the given ready keys (--keys) PUBLIC immediately; needs approved=true (paused only stops `queue`)
   queue    - upload ready packages whose slot is within upload_ahead_days, as PRIVATE + scheduled publishAt
              (YouTube itself publishes at the slot). Requires settings.approved=true and paused=false.
   report   - refresh pip/reports/REPORT.md with status and counters
@@ -35,13 +34,15 @@ def digest(path):
     return h.hexdigest()
 
 def validate(folder, settings):
+    if folder.is_symlink() or (folder / "meta.json").is_symlink():
+        raise ValueError("unsafe package path")
     key = folder.name
     if not re.fullmatch(r"pip-[0-9]{3,}", key):
         raise ValueError("invalid package key")
     m = load(folder / "meta.json")
     if m.get("schema") != "pip-queue/1" or m.get("key") != key:
         raise ValueError("schema/key mismatch")
-    if m.get("status") not in ("ready", "test", "hold"):
+    if m.get("status") not in ("ready", "checked", "test", "hold"):
         raise ValueError("invalid status")
     if not isinstance(m.get("title"), str) or not 1 <= len(m["title"]) <= 100:
         raise ValueError("invalid title")
@@ -71,6 +72,22 @@ def validate(folder, settings):
         return "BLOCKED: package must explicitly declare Made for Kids=true"
     if m["status"] == "test":
         return "TEST ONLY"
+    checks = m["checks"]
+    expected = ("кодек H.264: h264", "піксельний формат yuv420p: yuv420p", "обмежений діапазон (tv): tv",
+                "розмір 1080×1920: 1080×1920", "30 fps: 30/1", "є звук AAC: aac")
+    seconds = float(m["files"]["video"]["duration_s"])
+    if not 14.9 <= seconds <= 30.1:
+        raise ValueError("invalid duration")
+    required = [*expected, f"тривалість: {seconds:.2f} с", "декодується без помилок",
+                f"усі {round(seconds * 30)} кадрів цілі (без плиток)", "faststart"]
+    if checks != ["✓ " + line for line in required]:
+        raise ValueError("incomplete or failed check-video")
+    if m.get("publishAfter"):
+        when = datetime.fromisoformat(m["publishAfter"].replace("Z", "+00:00"))
+        if when.tzinfo is None:
+            raise ValueError("publishAfter must have a timezone")
+    if m["status"] == "checked" and settings.get("auto_approve_checked") is not True:
+        return "HOLD"
     if settings.get("approved") is not True or settings.get("paused") is not False:
         return "BLOCKED: owner launch approval/pause"
     return "READY (read-only preflight)"
@@ -194,16 +211,26 @@ def slot_times(settings, after):
         day += timedelta(days=1)
 
 
-def ordered_ready(settings):
-    keys = [p.name for p in sorted((PIP / "queue").iterdir()) if p.is_dir()]
-    order = [k for k in settings.get("order", []) if k in keys] + [k for k in keys if k not in settings.get("order", [])]
-    out = []
-    for k in order:
-        folder = PIP / "queue" / k
-        m = load(folder / "meta.json")
-        if m.get("status") == "ready":
-            out.append((k, folder, m))
-    return out
+def ordered_ready(settings, ledger):
+    folders = {p.name: p for p in sorted((PIP / "queue").iterdir()) if p.is_dir()}
+    order = dict.fromkeys([*settings.get("order", []), *folders])
+    for key in order:
+        if key not in folders or ledger.get(key, {}).get("videoId") or key == settings.get("pilotKey"):
+            continue
+        folder = folders[key]
+        try:
+            verdict = validate(folder, settings)
+            if verdict.startswith("BLOCKED: package"):
+                raise ValueError(verdict)
+            if not verdict.startswith("READY"):
+                continue
+            meta = load(folder / "meta.json")
+        except (ValueError, KeyError, TypeError, AttributeError, OSError):
+            print(f"Потрібен власник: {key} — перевірка пакета не пройдена")
+            ledger[key] = {"state": "check_failed"}
+            continue
+        ledger[key] = {"state": "queued", "sha256": meta["files"]["video"]["sha256"]}
+        yield key, folder, meta
 
 
 def plan(settings, ledger, t=None):
@@ -217,7 +244,7 @@ def plan(settings, ledger, t=None):
     if taken:
         start = max(start, max(taken))
     # Закріплені дати (meta.publishAfter, напр. Різдво) — точно в свій час; звичайні серії ці дні оминають.
-    pending = [(k, f, m) for k, f, m in ordered_ready(settings) if not ledger.get(k, {}).get("videoId")]
+    pending = [(k, f, m) for k, f, m in ordered_ready(settings, ledger)]
     pinned = []
     for k, f, m in pending:
         if m.get("publishAfter"):
@@ -308,23 +335,21 @@ def set_thumbnail_if_ready(yt, key, folder, entry):
         print(f"  {key}: thumbnail not set: {entry['thumbnail_error']}")
 
 
-def do_upload(yt, key, folder, m, ledger, publish_at=None, public_now=False):
+def do_upload(yt, key, folder, m, ledger, publish_at=None):
     settings = load(PIP / "settings.json")
-    if public_now:
-        settings = {**settings, "paused": False}  # «зараз» вимагає лише approved=true
-    verdict = validate(folder, settings) if (publish_at or public_now) else None
-    if (publish_at or public_now) and not verdict.startswith("READY"):
+    verdict = validate(folder, settings)
+    if not (verdict.startswith("READY") if publish_at else verdict == "TEST ONLY"):
         raise ValueError(f"{key}: {verdict}")
     existing = find_by_marker(yt, key)
     if existing:
         print(f"  {key}: already on YouTube as {existing['id']} — recording, not uploading again")
         ledger[key] = {"videoId": existing["id"], "state": "reconciled", "publishAt": existing["status"].get("publishAt") or publish_at}
         return ledger[key]
-    resp = upload(yt, folder / "video.mp4", body_for(m, key, publish_at, "public" if public_now else "private"))
-    ledger[key] = {"videoId": resp["id"], "state": "published" if public_now else ("scheduled" if publish_at else "private-test"),
-                   "publishAt": iso(now()) if public_now else publish_at, "uploaded": iso(now())}
+    resp = upload(yt, folder / "video.mp4", body_for(m, key, publish_at))
+    ledger[key] = {"videoId": resp["id"], "state": ("scheduled" if publish_at else "private-test"),
+                   "publishAt": publish_at, "uploaded": iso(now())}
     save_ledger(ledger)  # save after every upload
-    print(f"  {key}: uploaded {resp['id']} " + ("PUBLIC now" if public_now else (f"scheduled {publish_at}" if publish_at else "(private, no date)")))
+    print(f"  {key}: uploaded {resp['id']} " + ((f"scheduled {publish_at}" if publish_at else "(private, no date)")))
     return ledger[key]
 
 
@@ -339,6 +364,10 @@ def write_report(yt, ledger):
              "|---|---|---|---|---|---|---|---|"]
     for k in sorted(ledger):
         e = ledger[k]
+        if not e.get("videoId"):
+            state = "Потрібен власник" if e.get("state") == "check_failed" else e.get("state")
+            lines.append(f"| {k} | {state} | – | – | – | – | – | – |")
+            continue
         v = stats.get(e.get("videoId"), {})
         st, sc = v.get("status", {}), v.get("statistics", {})
         thumb = "✓" if e.get("thumbnail_set") else (e.get("thumbnail_error") or "…")
@@ -351,8 +380,7 @@ def write_report(yt, ledger):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--mode", required=True, choices=["verify", "dry-run", "plan", "pilot", "now", "queue", "report"])
-    parser.add_argument("--keys", default="", help="for --mode now: comma-separated pip-NNN")
+    parser.add_argument("--mode", required=True, choices=["verify", "dry-run", "plan", "pilot", "queue", "report"])
     args = parser.parse_args()
     if args.mode == "verify":
         verify_channel()
@@ -366,9 +394,12 @@ def main():
             try:
                 if folder.is_symlink():
                     raise ValueError("unsafe folder")
-                print(folder.name, validate(folder, settings))
+                result = validate(folder, settings)
+                if result.startswith("BLOCKED: package"):
+                    raise ValueError(result)
+                print(folder.name, result)
             except (ValueError, KeyError, TypeError, OSError) as exc:
-                print(folder.name, "INVALID:", str(exc))
+                print("Потрібен власник:", folder.name, "INVALID:", type(exc).__name__)
                 errors += 1
         if errors:
             raise SystemExit(1)
@@ -397,21 +428,6 @@ def main():
             print(f"Pilot uploaded as PRIVATE: https://youtu.be/{ledger[key]['videoId']} — check it in YouTube Studio.")
         save_ledger(ledger)
         return
-    if args.mode == "now":
-        keys = [k.strip() for k in args.keys.split(",") if k.strip()]
-        if not keys or any(not re.fullmatch(r"pip-[0-9]{3}", k) for k in keys):
-            raise ValueError("--keys must list pip-NNN packages")
-        if settings.get("approved") is not True:
-            raise ValueError("approved must be true in pip/settings.json to publish")
-        for k in keys:
-            folder = PIP / "queue" / k
-            m = load(folder / "meta.json")
-            if ledger.get(k, {}).get("videoId"):
-                print(f"  {k}: already uploaded https://youtu.be/{ledger[k]['videoId']}")
-                continue
-            do_upload(yt, k, folder, m, ledger, public_now=True)
-            print(f"  {k}: https://youtu.be/{ledger[k]['videoId']}")
-        save_ledger(ledger)
     if args.mode == "queue":
         if settings.get("approved") is not True or settings.get("paused") is not False:
             print("Queue is locked: approved must be true and paused false in pip/settings.json. Nothing uploaded.")

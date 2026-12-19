@@ -2,7 +2,7 @@
   "approved": true,
   "paused": false,
   "madeForKids": true,
-  "channelName": "Pip & Cloud",
+  "channelName": "Bumboo Land",
   "productionApproval": "approved_by_owner_2026-12-14",
   "slots": {
     "weekday": [
@@ -35,11 +35,24 @@
     "pip-021",
     "pip-027",
     "pip-026",
-    "pip-020"
+    "pip-020",
+    "pip-028",
+    "pip-029",
+    "pip-030",
+    "pip-031",
+    "pip-032",
+    "pip-033",
+    "pip-034",
+    "pip-035",
+    "pip-036",
+    "pip-037",
+    "pip-038",
+    "pip-039"
   ],
   "_slots_note": "UTC. Weekday 22:00 = US East 5 PM / US West 2 PM / UK 10 PM (after school). Weekend 14:00 = US East 9 AM / UK 2 PM (weekend morning). One Short per day.",
   "upload_ahead_days": 2,
   "max_uploads_per_run": 2,
   "min_lead_minutes": 90,
-  "_approved_note": "15.12.2026: owner explicitly approved resuming the existing Pip & Cloud schedule; unpublished draft batches are not added by this change"
+  "_approved_note": "2026-12-18: owner approved automatically queuing checked Pip & Cloud episodes. Scheduled releases only.",
+  "auto_approve_checked": true
 }

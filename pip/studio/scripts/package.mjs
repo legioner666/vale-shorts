@@ -50,7 +50,7 @@ const probe = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-show_format',
 const meta = {
   schema: 'pip-queue/1',
   key,
-  status: ep.status ?? 'ready', // ready | test | hold
+  status: ep.status ?? 'checked', // checked | ready | test | hold
   series: 'Pip & Cloud',
   episode: ep.episode ?? null,
   title: ep.title,
