@@ -104,8 +104,10 @@
     "sha256": "7482a565c027ca548a510606b74082a2c061bad52c644800936bdaeeaaa5b646"
   },
   "pip-005": {
-    "state": "queued",
-    "sha256": "e3668384a29a3f624d860eac74e14eca16ab9765d1ffd66340ffec0718397223"
+    "videoId": "9TvMF6kCzro",
+    "state": "scheduled",
+    "publishAt": "2026-12-21T22:00:00Z",
+    "uploaded": "2026-12-19T22:32:22Z"
   },
   "pip-006": {
     "state": "queued",
