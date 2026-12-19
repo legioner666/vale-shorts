@@ -1,7 +1,7 @@
 name: pip-publish
 
 # Pip & Cloud publisher. Окремий від Vale: власні секрети PIP_YT_*, власна черга pip/queue, власний журнал.
-# Розклад запускає queue двічі на день. Поки в pip/settings.json approved=false або paused=true,
+# Розклад запускає queue чотири рази на день. Поки в pip/settings.json approved=false або paused=true,
 # queue нічого не завантажує, лише оновлює звіт.
 on:
   schedule:
@@ -13,14 +13,10 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "dry-run / plan / verify = лише перевірка · pilot = тестове PRIVATE-завантаження pip-000 · queue = завантажити серії, яким настав час · report = оновити звіт"
+        description: "dry-run / plan / verify = лише перевірка · report = оновити звіт"
         type: choice
-        options: [dry-run, plan, verify, pilot, now, queue, report]
+        options: [dry-run, plan, verify, report]
         default: dry-run
-      keys:
-        description: "Лише для now: які серії опублікувати зараз, напр. pip-002,pip-003"
-        required: false
-        default: ""
 
 permissions:
   contents: write
@@ -31,6 +27,7 @@ concurrency:
 
 jobs:
   run:
+    if: github.event_name == 'schedule' || (github.ref == 'refs/heads/main' && (inputs.mode == 'dry-run' || inputs.mode == 'plan' || inputs.mode == 'verify' || inputs.mode == 'report'))
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
@@ -57,10 +54,9 @@ jobs:
           PIP_YT_CLIENT_SECRET: ${{ secrets.PIP_YT_CLIENT_SECRET }}
           PIP_YT_REFRESH_TOKEN: ${{ secrets.PIP_YT_REFRESH_TOKEN }}
           PIP_YT_CHANNEL_ID: ${{ vars.PIP_YT_CHANNEL_ID }}
-          KEYS: ${{ inputs.keys }}
-        run: python pip/publish/publish.py --mode "$MODE" --keys "$KEYS"
+        run: python pip/publish/publish.py --mode "$MODE"
       - name: Save ledger and report
-        if: always() && (env.MODE == 'pilot' || env.MODE == 'now' || env.MODE == 'queue' || env.MODE == 'report')
+        if: always() && (env.MODE == 'queue' || env.MODE == 'report')
         run: |
           git config user.name "pip-publish-bot"
           git config user.email "pip-publish-bot@users.noreply.github.com"

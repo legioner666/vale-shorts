@@ -29,7 +29,7 @@ import {COVER025, EP025, Ep025Mitten} from './Ep025Mitten';
 import {COVER026, EP026, Ep026Stamp} from './Ep026Stamp';
 import {COVER027, EP027, Ep027Glasses} from './Ep027Glasses';
 
-type Ep = {id: string; key: string; duration: number; Comp: React.FC; cover: {frame: number; title: string; sub: string}};
+export type Ep = {id: string; key: string; duration: number; Comp: React.FC; cover: {frame: number; title: string; sub: string}};
 export const EPISODES: Ep[] = [
   {...EP001, Comp: Ep001Kite, cover: COVER001},
   {...EP002, Comp: Ep002Snowman, cover: COVER002},
@@ -59,7 +59,7 @@ export const EPISODES: Ep[] = [
 ];
 
 // Обкладинка — окрема композиція тієї ж довжини; кадр задається при рендері (--frame).
-const Cover: React.FC<{ep: Ep}> = ({ep}) => {
+export const Cover: React.FC<{ep: Ep}> = ({ep}) => {
   const t = THEMES.paper;
   const strip: React.CSSProperties = {fontFamily: t.text.font, color: t.text.color, background: t.text.bg, boxShadow: t.text.shadow, borderRadius: 6, textAlign: 'center'};
   return (

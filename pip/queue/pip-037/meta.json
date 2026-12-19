@@ -1,0 +1,50 @@
+{
+  "schema": "pip-queue/1",
+  "key": "pip-037",
+  "status": "ready",
+  "series": "Pip & Cloud",
+  "episode": 37,
+  "title": "The Leaf Under the Page | Pip & Cloud",
+  "description": "A blank page hides a leaf. Watch its tiny lines appear as Pip rubs across the paper.\n\n💛 Lesson: nature is full of patterns.\n\n#shorts #kidscartoon #pipandcloud",
+  "tags": [
+    "pip and cloud",
+    "kids cartoon",
+    "animated short",
+    "preschool",
+    "the leaf under the page",
+    "paper crafts"
+  ],
+  "language": "en",
+  "categoryId": "1",
+  "madeForKids": true,
+  "containsSyntheticMedia": false,
+  "publishAfter": null,
+  "files": {
+    "video": {
+      "name": "video.mp4",
+      "sha256": "3a00503a5818da28041bbda4364f5ca8c007b4daf4421a065fecd61a6f4b4842",
+      "duration_s": 20.01,
+      "width": 1080,
+      "height": 1920
+    },
+    "cover": {
+      "name": "cover.jpg",
+      "sha256": "5349718c298caaf6290c7aa0c6ea354fb0bc9e4d932df7ec8e73f14f87d479ba",
+      "bytes": 218481
+    }
+  },
+  "checks": [
+    "✓ кодек H.264: h264",
+    "✓ піксельний формат yuv420p: yuv420p",
+    "✓ обмежений діапазон (tv): tv",
+    "✓ розмір 1080×1920: 1080×1920",
+    "✓ 30 fps: 30/1",
+    "✓ є звук AAC: aac",
+    "✓ тривалість: 20.01 с",
+    "✓ декодується без помилок",
+    "✓ усі 600 кадрів цілі (без плиток)",
+    "✓ faststart"
+  ],
+  "producedBy": "claude",
+  "source": "draft-2026-12-18-leaf-under-the-page"
+}

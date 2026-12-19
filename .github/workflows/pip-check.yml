@@ -1,0 +1,36 @@
+name: pip-check
+on:
+  pull_request:
+    paths: ['pip/**', '.github/workflows/pip-*.yml']
+permissions:
+  contents: read
+jobs:
+  dry-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: |
+          python pip/publish/test_publish.py
+          python pip/publish/publish.py --mode dry-run
+          python pip/publish/publish.py --mode plan
+      - name: Check changed video packages on temporary copies
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg python3-opencv
+          export PATH="/usr/bin:$PATH"
+          git diff --name-only -z "$BASE" HEAD -- pip/queue | while IFS= read -r -d '' file; do
+            [[ "$file" =~ ^pip/queue/pip-[0-9]+/(meta.json|video.mp4)$ ]] || continue
+            dir=$(dirname "$file")
+            [[ -f "$dir/video.mp4" ]] || continue
+            dst="$RUNNER_TEMP/$(basename "$dir").mp4"
+            [[ ! -e "$dst" ]] || continue
+            cp "$dir/video.mp4" "$dst"
+            duration=$(jq -er '.files.video.duration_s' "$dir/meta.json")
+            node pip/studio/scripts/check-video.mjs "$dst" "$duration" || exit 1
+          done
