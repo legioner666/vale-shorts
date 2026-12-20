@@ -1,6 +1,6 @@
 # Pip & Cloud — report
 
-Updated: 2026-12-20T13:45:12Z. Made for Kids videos have no comments and no bell; watch Studio → Analytics for retention.
+Updated: 2026-12-20T17:58:02Z. Made for Kids videos have no comments and no bell; watch Studio → Analytics for retention.
 
 | Key | State | Publish (UTC) | Privacy | Views | Likes | Thumbnail | Link |
 |---|---|---|---|---|---|---|---|
@@ -15,7 +15,7 @@ Updated: 2026-12-20T13:45:12Z. Made for Kids videos have no comments and no bell
 | pip-009 | scheduled | 2026-12-15T22:00:00Z | public | 0 | 0 | HTTP 403 (forbidden) | https://youtu.be/bDhrWyyuW2I |
 | pip-010 | scheduled | 2026-12-17T22:00:00Z | public | 0 | 0 | HTTP 403 (forbidden) | https://youtu.be/KK4gKg6pZZE |
 | pip-011 | queued | – | – | – | – | – | – |
-| pip-012 | scheduled | 2026-12-20T14:00:00Z | private | 0 | 0 | HTTP 403 (forbidden) | https://youtu.be/N2KARlzk9Mo |
+| pip-012 | scheduled | 2026-12-20T14:00:00Z | public | 0 | 0 | HTTP 403 (forbidden) | https://youtu.be/N2KARlzk9Mo |
 | pip-013 | queued | – | – | – | – | – | – |
 | pip-016 | queued | – | – | – | – | – | – |
 | pip-017 | queued | – | – | – | – | – | – |
