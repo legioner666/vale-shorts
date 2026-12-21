@@ -247,3 +247,111 @@ writeWav('lullaby.wav', make(6.5, (b) => {
   const mel = [659.25, 587.33, 523.25, 587.33, 659.25, 659.25, 659.25, 0, 587.33, 587.33, 587.33, 0];
   mel.forEach((f, k) => { if (f) pluckInto(b, Math.floor(k * 0.5 * SR), f, 0.6, 0.997); });
 }), 0.7);
+
+// ---------- ефекти для чернеток 2026-12-19 (додано в кінець, щоб не змінювати попередні файли) ----------
+// fold — паперовий «брррп»: криси капелюха згинаються (тріск паперу + низьке дрижання)
+writeWav('fold.wav', make(0.42, (b, n) => {
+  let hp = 0, prev = 0;
+  for (let i = 0; i < n; i++) {
+    const t = i / SR; const x = rnd(); hp = 0.85 * (hp + x - prev); prev = x;
+    const flutter = 0.55 + 0.45 * Math.sign(Math.sin(2 * Math.PI * 38 * t));
+    b[i] = hp * 0.6 * flutter * env(t, 0.01, 0.16) + Math.sin(2 * Math.PI * (210 - 90 * t / 0.42) * t) * 0.35 * flutter * env(t, 0.01, 0.12);
+  }
+}), 0.8);
+// unfold — м'який «поп»: криси розправляються
+writeWav('unfold.wav', make(0.25, (b, n) => {
+  let lp = 0, ph = 0;
+  for (let i = 0; i < n; i++) {
+    const t = i / SR; lp += 0.2 * (rnd() - lp); ph += (2 * Math.PI * (170 + 260 * Math.min(1, t / 0.05))) / SR;
+    b[i] = Math.sin(ph) * env(t, 0.004, 0.05) + lp * 0.6 * env(t, 0.002, 0.03);
+  }
+}), 0.8);
+// tok — глухий «тук» таці об стіл
+writeWav('tok.wav', make(0.3, (b, n) => {
+  let lp = 0;
+  for (let i = 0; i < n; i++) { const t = i / SR; lp += 0.3 * (rnd() - lp); b[i] = lp * env(t, 0.001, 0.015) * 0.8; }
+  tone(b, 0, 150, 90, 0.2, 1, 0.05);
+  tone(b, 0, 430, 410, 0.08, 0.35, 0.02);
+}), 0.85);
+// clink — легкий стук паперової чашки
+writeWav('clink.wav', make(0.25, (b, n) => {
+  for (let i = 0; i < 120; i++) b[i] += rnd() * env(i / SR, 0.0005, 0.001);
+  tone(b, 0, 1250, 1230, 0.15, 0.7, 0.03);
+  tone(b, 0, 2050, 2040, 0.1, 0.35, 0.02);
+}), 0.7);
+// flip — перегортання сторінки (шелест зі свистом повітря)
+writeWav('flip.wav', make(0.28, (b, n) => {
+  let hp = 0, prev = 0, lp = 0;
+  for (let i = 0; i < n; i++) {
+    const t = i / SR; const x = rnd(); hp = 0.7 * (hp + x - prev); prev = x; lp += 0.25 * (hp - lp);
+    b[i] = lp * Math.sin(Math.PI * Math.min(1, t / 0.28)) ** 2 * (rnd() > 0.97 ? 1.6 : 1);
+  }
+}), 0.75);
+// stick — «чпок» прилипання
+writeWav('stick.wav', make(0.2, (b, n) => {
+  tone(b, 0, 950, 240, 0.07, 1, 0.025);
+  let lp = 0;
+  for (let i = 0; i < n; i++) { const t = i / SR; lp += 0.35 * (rnd() - lp); b[i] += lp * 0.5 * env(t, 0.001, 0.012); }
+}), 0.8);
+// slide — шурхіт листівки в конверті
+writeWav('slide.wav', make(0.6, (b, n) => {
+  let lp = 0;
+  for (let i = 0; i < n; i++) { const t = i / SR; lp += 0.18 * (rnd() - lp); b[i] = lp * Math.sin(Math.PI * t / 0.6) * (0.8 + 0.2 * Math.sin(2 * Math.PI * 23 * t)); }
+}), 0.6);
+
+// ---------- ефекти для чернеток 2026-12-20 (додано в кінець, щоб не змінювати попередні файли) ----------
+// roll — низький гуркіт апельсина, що котиться по таці (шум через низькочастотний фільтр + «стукіт» обертів)
+writeWav('roll.wav', make(1.1, (b, n) => {
+  let lp = 0, lp2 = 0;
+  for (let i = 0; i < n; i++) {
+    const t = i / SR; lp += 0.04 * (rnd() - lp); lp2 += 0.08 * (lp - lp2);
+    const bump = 0.65 + 0.35 * Math.sin(2 * Math.PI * (6 + 5 * t) * t);
+    b[i] = lp2 * bump * Math.min(1, t / 0.06) * Math.exp(-Math.max(0, t - 0.7) / 0.15) * 6;
+  }
+  tone(b, 0, 95, 80, 1.0, 0.25, 0.5);
+}), 0.85);
+// nest — м'який картонний «тук»: фрукт сідає в заглибину
+writeWav('nest.wav', make(0.3, (b, n) => {
+  let lp = 0;
+  for (let i = 0; i < n; i++) { const t = i / SR; lp += 0.15 * (rnd() - lp); b[i] = lp * env(t, 0.002, 0.03); }
+  tone(b, 0, 210, 140, 0.2, 1, 0.045);
+}), 0.8);
+// plop — приглушений «плюп»: паперова рибка пірнає
+writeWav('plop.wav', make(0.35, (b, n) => {
+  tone(b, 0, 260, 720, 0.12, 1, 0.05);
+  let lp = 0;
+  for (let i = 0; i < n; i++) { const t = i / SR; lp += 0.08 * (rnd() - lp); b[i] += lp * 1.5 * env(t, 0.004, 0.06); }
+}), 0.8);
+// swish — ясний шурхіт хвилі, коли рибка ковзає поверхнею
+writeWav('swish.wav', make(0.8, (b, n) => {
+  let hp = 0, prev = 0, lp = 0;
+  for (let i = 0; i < n; i++) {
+    const t = i / SR; const x = rnd(); hp = 0.9 * (hp + x - prev); prev = x; lp += 0.35 * (hp - lp);
+    b[i] = lp * Math.sin(Math.PI * t / 0.8) ** 1.5 * (0.75 + 0.25 * Math.sin(2 * Math.PI * 3 * t));
+  }
+}), 0.6);
+// thunk — глухий удар картону: дзвін без дзвону
+writeWav('thunk.wav', make(0.3, (b, n) => {
+  let lp = 0;
+  for (let i = 0; i < n; i++) { const t = i / SR; lp += 0.22 * (rnd() - lp); b[i] = lp * env(t, 0.001, 0.02); }
+  tone(b, 0, 120, 70, 0.22, 1.1, 0.04);
+}), 0.9);
+// ding — короткий чистий синтезований дзвін (кілька негармонічних обертонів дзвона)
+writeWav('ding.wav', make(1.6, (b) => {
+  [[880, 1, 0.6], [880 * 2.0, 0.45, 0.45], [880 * 2.76, 0.3, 0.3], [880 * 5.4, 0.12, 0.15], [440, 0.35, 0.8]].forEach(([f, a, d]) => tone(b, 0, f, f, 1.6, a, d));
+}), 0.7);
+// slip — високий шурхіт: закладка вислизає
+writeWav('slip.wav', make(0.4, (b, n) => {
+  let hp = 0, prev = 0;
+  for (let i = 0; i < n; i++) {
+    const t = i / SR; const x = rnd(); hp = 0.95 * (hp + x - prev); prev = x;
+    b[i] = hp * Math.sin(Math.PI * Math.min(1, t / 0.4)) * (1 - t / 0.5);
+  }
+  tone(b, 0, 1900, 1200, 0.3, 0.12, 0.12);
+}), 0.6);
+// flap — виразний «флап» відкриття потрібної сторінки
+writeWav('flap.wav', make(0.3, (b, n) => {
+  let lp = 0;
+  for (let i = 0; i < n; i++) { const t = i / SR; lp += 0.3 * (rnd() - lp); b[i] = lp * (env(t, 0.004, 0.035) + 0.6 * env(Math.max(0, t - 0.09), 0.003, 0.03) * (t > 0.09 ? 1 : 0)); }
+  tone(b, 0, 300, 180, 0.12, 0.5, 0.03);
+}), 0.8);
