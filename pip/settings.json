@@ -47,7 +47,15 @@
     "pip-036",
     "pip-037",
     "pip-038",
-    "pip-039"
+    "pip-039",
+    "pip-040",
+    "pip-041",
+    "pip-042",
+    "pip-043",
+    "pip-044",
+    "pip-045",
+    "pip-046",
+    "pip-047"
   ],
   "_slots_note": "UTC. Weekday 22:00 = US East 5 PM / US West 2 PM / UK 10 PM (after school). Weekend 14:00 = US East 9 AM / UK 2 PM (weekend morning). One Short per day.",
   "upload_ahead_days": 2,
