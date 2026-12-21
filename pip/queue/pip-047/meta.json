@@ -1,0 +1,50 @@
+{
+  "schema": "pip-queue/1",
+  "key": "pip-047",
+  "status": "checked",
+  "series": "Pip & Cloud",
+  "episode": 47,
+  "title": "Pip’s Bookmark Keeps Slipping",
+  "description": "Pip keeps losing his page. Can a little fold help a pink bookmark stay put?\n\n#shorts #kidscartoon #pipandcloud",
+  "tags": [
+    "pip and cloud",
+    "kids cartoon",
+    "animated short",
+    "preschool",
+    "paper bookmark",
+    "paper crafts"
+  ],
+  "language": "en",
+  "categoryId": "1",
+  "madeForKids": true,
+  "containsSyntheticMedia": false,
+  "publishAfter": null,
+  "files": {
+    "video": {
+      "name": "video.mp4",
+      "sha256": "1fee8758c338b926e58339e1cab139f52d9739669eb8f3cc483b2edc3de1a81d",
+      "duration_s": 20.01,
+      "width": 1080,
+      "height": 1920
+    },
+    "cover": {
+      "name": "cover.jpg",
+      "sha256": "d6cd0ea16cf5994e98a6b5fc547a312f0a1279e2e7eeb5fa7a475c7f0a309005",
+      "bytes": 213333
+    }
+  },
+  "checks": [
+    "✓ кодек H.264: h264",
+    "✓ піксельний формат yuv420p: yuv420p",
+    "✓ обмежений діапазон (tv): tv",
+    "✓ розмір 1080×1920: 1080×1920",
+    "✓ 30 fps: 30/1",
+    "✓ є звук AAC: aac",
+    "✓ тривалість: 20.01 с",
+    "✓ декодується без помилок",
+    "✓ усі 600 кадрів цілі (без плиток)",
+    "✓ faststart"
+  ],
+  "producedBy": "claude",
+  "source": "draft-2026-12-20-slipping-bookmark"
+}
