@@ -14,6 +14,14 @@ import {ConfettiDraft, COVER_CONFETTI, DRAFT_CONFETTI} from './ConfettiDraft';
 import {COVER_LEAF, DRAFT_LEAF, LeafDraft} from './LeafDraft';
 import {COVER_CRACKER, CrackerDraft, DRAFT_CRACKER} from './CrackerDraft';
 import {COVER_ELEVATOR, DRAFT_ELEVATOR, ElevatorDraft} from './ElevatorDraft';
+import {COVER_ORANGE, DRAFT_ORANGE, OrangeDraft} from './OrangeDraft';
+import {COVER_FISH, DRAFT_FISH, FishDraft} from './FishDraft';
+import {BellDraft, COVER_BELL, DRAFT_BELL} from './BellDraft';
+import {BookmarkDraft, COVER_BOOKMARK, DRAFT_BOOKMARK} from './BookmarkDraft';
+import {COVER_HAT, DRAFT_HAT, HatDraft} from './HatDraft';
+import {COVER_TRAY, DRAFT_TRAY, TrayDraft} from './TrayDraft';
+import {BookDraft, COVER_BOOK, DRAFT_BOOK} from './BookDraft';
+import {COVER_CARD, DRAFT_CARD, PostcardDraft} from './PostcardDraft';
 
 export const DRAFTS: Ep[] = [
   {...DTABLE, Comp: DraftTable, cover: DTABLE_COVER},
@@ -28,6 +36,14 @@ export const DRAFTS: Ep[] = [
   {...DRAFT_LEAF, Comp: LeafDraft, cover: COVER_LEAF},
   {...DRAFT_CRACKER, Comp: CrackerDraft, cover: COVER_CRACKER},
   {...DRAFT_ELEVATOR, Comp: ElevatorDraft, cover: COVER_ELEVATOR},
+  {...DRAFT_HAT, Comp: HatDraft, cover: COVER_HAT},
+  {...DRAFT_TRAY, Comp: TrayDraft, cover: COVER_TRAY},
+  {...DRAFT_BOOK, Comp: BookDraft, cover: COVER_BOOK},
+  {...DRAFT_CARD, Comp: PostcardDraft, cover: COVER_CARD},
+  {...DRAFT_ORANGE, Comp: OrangeDraft, cover: COVER_ORANGE},
+  {...DRAFT_FISH, Comp: FishDraft, cover: COVER_FISH},
+  {...DRAFT_BELL, Comp: BellDraft, cover: COVER_BELL},
+  {...DRAFT_BOOKMARK, Comp: BookmarkDraft, cover: COVER_BOOKMARK},
 ];
 
 export const DraftCompositions: React.FC = () => (

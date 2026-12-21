@@ -1,0 +1,50 @@
+{
+  "schema": "pip-queue/1",
+  "key": "pip-042",
+  "status": "checked",
+  "series": "Pip & Cloud",
+  "episode": 42,
+  "title": "Cloud’s Book Has a Page Upside Down",
+  "description": "The little boat is upside down! Can Pip and Cloud fix one page without turning the whole book over?\n\n#shorts #kidscartoon #pipandcloud",
+  "tags": [
+    "pip and cloud",
+    "kids cartoon",
+    "animated short",
+    "preschool",
+    "picture book",
+    "paper crafts"
+  ],
+  "language": "en",
+  "categoryId": "1",
+  "madeForKids": true,
+  "containsSyntheticMedia": false,
+  "publishAfter": null,
+  "files": {
+    "video": {
+      "name": "video.mp4",
+      "sha256": "d9de66c321ef8afb0a4ed96186f34cc85d85469cdfa541c9d0c2ba56b457a129",
+      "duration_s": 20.01,
+      "width": 1080,
+      "height": 1920
+    },
+    "cover": {
+      "name": "cover.jpg",
+      "sha256": "f0ea6297ffc8100ecf542c6e50992c0ea94c98dc8dad8afa9425ba8de3a2c2cc",
+      "bytes": 206616
+    }
+  },
+  "checks": [
+    "✓ кодек H.264: h264",
+    "✓ піксельний формат yuv420p: yuv420p",
+    "✓ обмежений діапазон (tv): tv",
+    "✓ розмір 1080×1920: 1080×1920",
+    "✓ 30 fps: 30/1",
+    "✓ є звук AAC: aac",
+    "✓ тривалість: 20.01 с",
+    "✓ декодується без помилок",
+    "✓ усі 600 кадрів цілі (без плиток)",
+    "✓ faststart"
+  ],
+  "producedBy": "claude",
+  "source": "draft-2026-12-19-upside-down-book-page"
+}
