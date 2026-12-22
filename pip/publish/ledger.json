@@ -121,7 +121,8 @@
     "videoId": "mgWDY9kc9sc",
     "state": "scheduled",
     "publishAt": "2026-12-23T22:00:00Z",
-    "uploaded": "2026-12-22T01:52:50Z"
+    "uploaded": "2026-12-22T01:52:50Z",
+    "thumbnail_error": "HTTP 403 (forbidden)"
   },
   "pip-025": {
     "state": "queued",
