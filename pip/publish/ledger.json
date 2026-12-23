@@ -125,8 +125,10 @@
     "thumbnail_error": "HTTP 403 (forbidden)"
   },
   "pip-025": {
-    "state": "queued",
-    "sha256": "90fc58b55c20db82a4ebd3e8b1c8d1d72f3f26f4fb156cb414927b440c57adae"
+    "videoId": "TdjuDhVnu0I",
+    "state": "scheduled",
+    "publishAt": "2026-12-25T22:00:00Z",
+    "uploaded": "2026-12-23T23:51:39Z"
   },
   "pip-016": {
     "state": "queued",
