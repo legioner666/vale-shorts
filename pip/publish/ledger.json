@@ -4,56 +4,56 @@
     "state": "published",
     "publishAt": "2026-12-14T22:01:56Z",
     "uploaded": "2026-12-14T22:01:56Z",
-    "thumbnail_error": "HTTP 403 (forbidden)"
+    "thumbnail_set": "2026-12-25T23:34:41Z"
   },
   "pip-003": {
     "videoId": "uqLzlJgZHak",
     "state": "published",
     "publishAt": "2026-12-14T22:01:58Z",
     "uploaded": "2026-12-14T22:01:58Z",
-    "thumbnail_error": "HTTP 403 (forbidden)"
+    "thumbnail_set": "2026-12-25T23:34:44Z"
   },
   "pip-009": {
     "videoId": "bDhrWyyuW2I",
     "state": "scheduled",
     "publishAt": "2026-12-15T22:00:00Z",
     "uploaded": "2026-12-15T16:39:44Z",
-    "thumbnail_error": "HTTP 403 (forbidden)"
+    "thumbnail_set": "2026-12-25T23:34:47Z"
   },
   "pip-001": {
     "videoId": "tG3oDsFDRes",
     "state": "scheduled",
     "publishAt": "2026-12-16T22:00:00Z",
     "uploaded": "2026-12-15T16:39:47Z",
-    "thumbnail_error": "HTTP 403 (forbidden)"
+    "thumbnail_set": "2026-12-25T23:34:50Z"
   },
   "pip-010": {
     "videoId": "KK4gKg6pZZE",
     "state": "scheduled",
     "publishAt": "2026-12-17T22:00:00Z",
     "uploaded": "2026-12-15T23:42:21Z",
-    "thumbnail_error": "HTTP 403 (forbidden)"
+    "thumbnail_set": "2026-12-25T23:34:53Z"
   },
   "pip-007": {
     "videoId": "8lYWtY84bnU",
     "state": "scheduled",
     "publishAt": "2026-12-18T22:00:00Z",
     "uploaded": "2026-12-17T01:04:19Z",
-    "thumbnail_error": "HTTP 403 (forbidden)"
+    "thumbnail_set": "2026-12-25T23:34:55Z"
   },
   "pip-008": {
     "videoId": "9VMluA21ukY",
     "state": "scheduled",
     "publishAt": "2026-12-19T14:00:00Z",
     "uploaded": "2026-12-17T14:38:30Z",
-    "thumbnail_error": "HTTP 403 (forbidden)"
+    "thumbnail_set": "2026-12-25T23:34:58Z"
   },
   "pip-012": {
     "videoId": "N2KARlzk9Mo",
     "state": "scheduled",
     "publishAt": "2026-12-20T14:00:00Z",
     "uploaded": "2026-12-18T14:22:14Z",
-    "thumbnail_error": "HTTP 403 (forbidden)"
+    "thumbnail_set": "2026-12-25T23:35:01Z"
   },
   "pip-028": {
     "state": "queued",
@@ -108,42 +108,42 @@
     "state": "scheduled",
     "publishAt": "2026-12-21T22:00:00Z",
     "uploaded": "2026-12-19T22:32:22Z",
-    "thumbnail_error": "HTTP 403 (forbidden)"
+    "thumbnail_set": "2026-12-25T23:35:03Z"
   },
   "pip-006": {
     "videoId": "7yPabAt-JtQ",
     "state": "scheduled",
     "publishAt": "2026-12-22T22:00:00Z",
     "uploaded": "2026-12-20T22:49:20Z",
-    "thumbnail_error": "HTTP 403 (forbidden)"
+    "thumbnail_set": "2026-12-25T23:35:06Z"
   },
   "pip-004": {
     "videoId": "mgWDY9kc9sc",
     "state": "scheduled",
     "publishAt": "2026-12-23T22:00:00Z",
     "uploaded": "2026-12-22T01:52:50Z",
-    "thumbnail_error": "HTTP 403 (forbidden)"
+    "thumbnail_error": "HTTP 429 (uploadRateLimitExceeded)"
   },
   "pip-025": {
     "videoId": "TdjuDhVnu0I",
     "state": "scheduled",
     "publishAt": "2026-12-25T22:00:00Z",
     "uploaded": "2026-12-23T23:51:39Z",
-    "thumbnail_error": "HTTP 403 (forbidden)"
+    "thumbnail_error": "HTTP 429 (uploadRateLimitExceeded)"
   },
   "pip-016": {
     "videoId": "S1hYLZXHe4Y",
     "state": "scheduled",
     "publishAt": "2026-12-26T14:00:00Z",
     "uploaded": "2026-12-24T15:07:22Z",
-    "thumbnail_error": "HTTP 403 (forbidden)"
+    "thumbnail_error": "HTTP 429 (uploadRateLimitExceeded)"
   },
   "pip-023": {
     "videoId": "Y16NXDtNoYE",
     "state": "scheduled",
     "publishAt": "2026-12-27T14:00:00Z",
     "uploaded": "2026-12-25T15:08:00Z",
-    "thumbnail_error": "HTTP 403 (forbidden)"
+    "thumbnail_error": "HTTP 429 (uploadRateLimitExceeded)"
   },
   "pip-019": {
     "state": "queued",
@@ -186,7 +186,7 @@
     "state": "scheduled",
     "publishAt": "2026-12-24T22:00:00Z",
     "uploaded": "2026-12-22T23:57:48Z",
-    "thumbnail_error": "HTTP 403 (forbidden)"
+    "thumbnail_error": "HTTP 429 (uploadRateLimitExceeded)"
   },
   "pip-013": {
     "state": "queued",
