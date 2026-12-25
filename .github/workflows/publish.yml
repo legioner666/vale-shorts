@@ -48,6 +48,13 @@ jobs:
       - name: Report
         if: always() && env.MODE == 'queue'
         run: python scripts/publish.py --mode report || echo "report skipped"
+      # Блокування (Content ID) може з'явитися й через тижні після виходу, тому перевіряємо щоразу.
+      - name: Check blocks
+        if: always() && env.MODE == 'queue'
+        run: python scripts/publish.py --mode check || echo "check skipped"
+      - name: Analyze
+        if: always() && (env.MODE == 'queue' || env.MODE == 'report' || env.MODE == 'check')
+        run: python scripts/analyze.py || echo "analysis skipped"
       - name: Save ledger and report
         if: always()
         run: |
@@ -56,4 +63,12 @@ jobs:
           git add publish/ledger.json
           if [ -f reports/REPORT.md ]; then git add reports/REPORT.md; fi
           if [ -f reports/CHECK.md ]; then git add reports/CHECK.md; fi
-          git diff --cached --quiet || (git commit -m "publish: $MODE $(date -u +%F)" && git push)
+          git add reports/history.json reports/ANALYSIS.md 2>/dev/null || true
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "publish: $MODE $(date -u +%F)"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          echo "::error::ledger not saved"; cat publish/ledger.json; exit 1
