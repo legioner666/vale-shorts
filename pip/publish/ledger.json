@@ -122,28 +122,28 @@
     "state": "scheduled",
     "publishAt": "2026-12-23T22:00:00Z",
     "uploaded": "2026-12-22T01:52:50Z",
-    "thumbnail_error": "HTTP 429 (uploadRateLimitExceeded)"
+    "thumbnail_set": "2026-12-27T07:46:11Z"
   },
   "pip-025": {
     "videoId": "TdjuDhVnu0I",
     "state": "scheduled",
     "publishAt": "2026-12-25T22:00:00Z",
     "uploaded": "2026-12-23T23:51:39Z",
-    "thumbnail_error": "HTTP 429 (uploadRateLimitExceeded)"
+    "thumbnail_set": "2026-12-27T07:46:14Z"
   },
   "pip-016": {
     "videoId": "S1hYLZXHe4Y",
     "state": "scheduled",
     "publishAt": "2026-12-26T14:00:00Z",
     "uploaded": "2026-12-24T15:07:22Z",
-    "thumbnail_error": "HTTP 429 (uploadRateLimitExceeded)"
+    "thumbnail_set": "2026-12-27T07:46:17Z"
   },
   "pip-023": {
     "videoId": "Y16NXDtNoYE",
     "state": "scheduled",
     "publishAt": "2026-12-27T14:00:00Z",
     "uploaded": "2026-12-25T15:08:00Z",
-    "thumbnail_error": "HTTP 429 (uploadRateLimitExceeded)"
+    "thumbnail_set": "2026-12-27T07:46:20Z"
   },
   "pip-019": {
     "state": "queued",
@@ -186,7 +186,7 @@
     "state": "scheduled",
     "publishAt": "2026-12-24T22:00:00Z",
     "uploaded": "2026-12-22T23:57:48Z",
-    "thumbnail_error": "HTTP 429 (uploadRateLimitExceeded)"
+    "thumbnail_set": "2026-12-27T07:46:23Z"
   },
   "pip-013": {
     "state": "queued",
